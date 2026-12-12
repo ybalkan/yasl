@@ -348,3 +348,42 @@ alışkanlıklar edindik. Peki bu alışkanlıklarımızın dışına çıkmamı
 gerektiğinde bir problemi ne kadar başarılı çözebiliriz?
 
 Sanırım bu Rush projesi boyunca bunun cevabını birlikte göreceğiz.
+
+### 2. Verileri Saklama ve İşleme Mantığı
+
+Proje dokümanını okumaya devam ederken özellikle şu cümle
+dikkatimi çekti.
+
+> You will need to rethink your way of storing and manipulating data.
+
+Yani verileri saklama ve işleme biçimimizi yeniden düşünmemiz
+gerekecek.
+
+Burada karşımıza iki temel kavram çıkıyor.
+
+- **Data Storage (Veri Saklama)**
+
+  Verilerimizi nerede, hangi yapıda ve hangi sırayla saklayacağımızı
+  ifade eder.
+
+- **Data Manipulation (Veri İşleme)**
+
+  Sakladığımız veriler üzerinde gerçekleştirdiğimiz değiştirme,
+  taşıma ve hesaplama gibi işlemleri ifade eder.
+
+Daha önce incelediğimiz Postfix Notation üzerinden küçük bir
+örnek verelim.
+
+| Postfix İfade | Matematiksel Karşılığı | Sonuç |
+|---------------|------------------------|-------|
+| 10 20 - | 10 - 20 | -10 |
+| 20 10 - | 20 - 10 | 10 |
+
+Her iki işlemde de aynı sayıları ve aynı operatörü kullandık.
+Ancak verilerin Stack içerisine eklenme sırasını değiştirdiğimizde
+farklı sonuçlar elde ettik.
+
+Üstelik YASL içerisinde birden fazla ters çevrilmiş Stack
+bulunduğunu düşünürsek verilerimizi hangi Stack içerisinde,
+hangi sırayla tutacağımızı ve nasıl işleyeceğimizi iyi planlamamız
+gerekecek.
