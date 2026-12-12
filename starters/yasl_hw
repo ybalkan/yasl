@@ -1,0 +1,4 @@
+#!/usr/bin/env yasl
+
+"Hello world\n"
+print
