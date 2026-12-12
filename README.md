@@ -279,3 +279,46 @@ adı veriliyor.
 Buradaki örnekleri yığın tabanlı programlama dillerinin genel
 çalışma mantığını anlayabilmek için kullandım. YASL'ın kendine
 özgü komutlarını ve söz dizimini ilerleyen bölümlerde inceleyeceğiz.
+
+## Chapter I - Forewords (Önsöz)
+
+Proje dokümanının önsözünde şöyle bir ifadeyle karşılaşıyoruz.
+
+> Eğer çok çok uzun zaman önce bir HP 48GX hesap makinesi
+> kullanmışsanız, kendinizi kesinlikle tanıdık bir ortamda
+> bulacaksınız.
+
+Açıkçası burada neden özellikle bir hesap makinesinden
+bahsedildiğini merak ettim ve biraz araştırmaya karar verdim.
+
+### HP 48GX Nedir?
+
+HP 48GX, Hewlett-Packard tarafından geliştirilen, programlanabilir
+bilimsel bir grafik hesap makinesidir.
+
+Peki bu hesap makinesinin bizim projemizle ne ilgisi var?
+
+HP 48GX'in çalışma mantığını incelediğimizde daha önce ele
+aldığımız iki kavramla karşılaşıyoruz.
+
+- Stack (Yığın)
+- Reverse Polish Notation (RPN)
+
+Basit bir toplama işlemi üzerinden inceleyelim.
+
+| Geleneksel Hesap Makinesi | HP 48GX |
+|---------------------------|---------|
+| 5 + 3 = | 5 ENTER 3 + |
+
+HP 48GX üzerinde önce işleme girecek değerleri giriyoruz,
+ardından gerçekleştirmek istediğimiz işlemi belirtiyoruz.
+İşlem sonucunu ise tekrar Stack içerisinde tutuyoruz.
+
+Bu mantık size de tanıdık geldi mi?
+
+Bir önceki bölümde Stack-Based Programming Languages başlığı
+altında incelediğimiz çalışma mantığının gerçek hayattaki bir
+örneğini görmüş olduk.
+
+Sanırım proje dokümanının önsözünde neden özellikle bu hesap
+makinesinden bahsedildiğini artık daha iyi anlayabiliyoruz.
