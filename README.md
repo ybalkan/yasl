@@ -1723,3 +1723,167 @@ vererek programın çalışmasını durduruyor.
 Peki elimizde 10 farklı Stack bulunuyorsa hangi Stack
 üzerinde işlem gerçekleştireceğimizi nasıl belirleyeceğiz?
 
+## Stack Selector (Yığın Seçici)
+
+Bir önceki bölümde YASL'ın varsayılan olarak 10 farklı Stack
+kullandığını öğrenmiştik.
+
+Peki hangi Stack içerisinden veri alacağımızı ve işlem sonucunu
+hangi Stack içerisine göndereceğimizi nasıl belirleyeceğiz?
+
+İşte burada Stack Selector kavramı devreye giriyor.
+
+### Syntax
+
+YASL içerisinde bir işlemin giriş ve çıkış Stack'lerini
+belirlemek için aşağıdaki söz dizimini kullanabiliyoruz.
+
+```text
+<input_stack>:<operation>:<output_stack>
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| input_stack | Verilerin alınacağı Stack |
+| operation | Gerçekleştirilecek işlem |
+| output_stack | Sonucun gönderileceği Stack |
+
+Örneğin aşağıdaki komutu inceleyelim.
+
+```text
+0:+:1
+```
+
+- Stack 0 içerisinden iki değer al.
+- Toplama işlemini gerçekleştir.
+- İşlem sonucunu Stack 1 içerisine gönder.
+
+### Default Stack
+
+Her işlemde giriş ve çıkış Stack'lerini belirtmek zorunda değiliz.
+
+Program başladığında varsayılan giriş ve çıkış Stack'leri
+Stack 0 olarak belirleniyor.
+
+Bu nedenle başlangıç durumunda aşağıdaki iki komut aynı
+işlemi gerçekleştiriyor.
+
+```text
++
+```
+
+```text
+0:+:0
+```
+
+Stack numarası belirtilmediğinde mevcut giriş ve çıkış
+Stack'leri kullanılıyor.
+
+### Example 01 - Stack Selection
+
+Artık ilk YASL kodlarımızı incelemeye başlayabiliriz.
+
+```text
+10
+20
+0:+:1
+1:print
+```
+
+| Operation | Stack 0 | Stack 1 | Output |
+|-----------|---------|---------|--------|
+| 10 | 10 | - | |
+| 20 | 10, 20 | - | |
+| 0:+:1 | - | 30 | |
+| 1:print | - | - | 30 |
+
+Burada Stack 0 içerisine eklediğimiz iki değeri topladık ve
+sonucu Stack 1 içerisine gönderdik.
+
+Ardından Stack 1 içerisindeki değeri terminale yazdırdık.
+
+### Example 02 - Push to Another Stack
+
+Bir değeri doğrudan istediğimiz Stack içerisine de
+ekleyebiliriz.
+
+```text
+10:1
+20:1
+1:+:2
+2:print
+```
+
+| Operation | Stack 1 | Stack 2 | Output |
+|-----------|---------|---------|--------|
+| 10:1 | 10 | - | |
+| 20:1 | 10, 20 | - | |
+| 1:+:2 | - | 30 | |
+| 2:print | - | - | 30 |
+
+Bu örnekte varsayılan Stack 0 üzerinde herhangi bir işlem
+gerçekleştirmeden Stack 1 ve Stack 2 üzerinden işlemlerimizi
+tamamladık.
+
+### Dynamic Stack Selector ($)
+
+Şimdiye kadar kullandığımız Stack numaralarını doğrudan
+kendimiz belirledik.
+
+Peki kullanacağımız Stack numarasını program çalışırken
+belirlemek istersek ne yapacağız?
+
+YASL bunun için alternatif bir söz dizimi sunuyor.
+
+```text
+$<input_from_stack>:<operation>:$<output_from_stack>
+```
+
+Burada $ karakteri, kullanılacak Stack numarasının belirtilen
+Stack içerisinden Pop işlemiyle alınmasını sağlıyor.
+
+| Selector | Description |
+|----------|-------------|
+| `1` | Doğrudan Stack 1'i kullan. |
+| `$1` | Stack 1'den alınan değeri Stack numarası olarak kullan. |
+
+### Example 03 - Dynamic Stack Selection
+
+```text
+10
+20
+1:2
+0:+:$2
+1:print
+```
+
+Yukarıdaki örneği adım adım inceleyelim.
+
+1. Stack 0 içerisine 10 eklenir.
+2. Stack 0 içerisine 20 eklenir.
+3. Stack 2 içerisine 1 eklenir.
+4. Stack 2 içerisinden hedef Stack numarası alınır.
+5. Stack 0 içerisindeki iki değer toplanır.
+6. Elde edilen sonuç Stack 1 içerisine gönderilir.
+7. Stack 1 içerisindeki sonuç ekrana yazdırılır.
+
+Output:
+
+```text
+30
+```
+
+Bu sayede kullanacağımız Stack numaralarını programın çalışma
+anında dinamik olarak belirleyebiliyoruz.
+
+### Additional Rules
+
+- Doğrudan ve dinamik Stack Selector ifadeleri birlikte kullanılabilir.
+- Bir işlem için anlam ifade etmeyen giriş veya çıkış seçicileri
+  YASL tarafından göz ardı edilir.
+- Hem giriş hem çıkış seçicisi dinamik olduğunda önce giriş,
+  ardından çıkış Stack numarası alınır.
+- Bir Subset veya Function için belirtilen Stack Selector,
+  içerisindeki tüm işlemleri etkiler.
+
+  
