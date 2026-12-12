@@ -528,3 +528,72 @@ Bu durumda programımız herhangi bir çıktı üretmeden sonlanmalı.
 - Loops (Döngüler)
 - Stack Manipulation (Yığın Üzerinde İşlem Yapma)
 
+### Exercise 02 - yasl_do
+
+Bu alıştırmada küçük bir hesap makinesi oluşturacağımızı
+söyleyebiliriz.
+
+Bizden komut satırından aldığımız iki değer arasında yine
+komut satırından aldığımız operatöre göre aritmetik işlem
+veya karşılaştırma gerçekleştirmemiz isteniyor.
+
+#### Kullanım Şekli
+
+```bash
+./yasl_do <value1> <operator> <value2>
+```
+
+#### Desteklenmesi Gereken Operatörler
+
+| Operatör | İngilizce | Türkçe |
+|----------|-----------|--------|
+| + | Addition | Toplama |
+| - | Subtraction | Çıkarma |
+| * | Multiplication | Çarpma |
+| / | Division | Bölme |
+| % | Modulo | Mod Alma |
+| < | Less Than | Küçüktür |
+| > | Greater Than | Büyüktür |
+| <= | Less Than or Equal | Küçük Eşittir |
+| >= | Greater Than or Equal | Büyük Eşittir |
+| == | Equal To | Eşittir |
+| != | Not Equal To | Eşit Değildir |
+
+#### Beklenen Çıktılar
+
+```bash
+$> ./yasl_do 21 + 42
+63
+$>
+```
+
+```bash
+$> ./yasl_do 84 ">" 24
+1
+$>
+```
+
+İkinci örnekte 84 sayısı 24 sayısından büyük olduğu için
+karşılaştırma sonucunda 1 çıktısını elde ediyoruz.
+
+Burada dikkatimi çeken bir diğer nokta ise ">" operatörünün
+çift tırnak içerisinde verilmesi oldu.
+
+Bunun sebebi Shell'in bu karakteri bir çıktı yönlendirme
+operatörü olarak yorumlamasını engellemek.
+
+#### Hata Yönetimi
+
+Proje dokümanında bu alıştırmaya özel olarak hata yönetimi
+yapmamıza gerek olmadığı belirtiliyor. Gerçekleştirilecek tüm
+testlerde geçerli parametreler sağlanacak.
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- Arithmetic Operators (Aritmetik Operatörler)
+- Comparison Operators (Karşılaştırma Operatörleri)
+- Boolean Values (Mantıksal Değerler)
+- Operand (İşlenen Değer)
+- Operator (Operatör)
+- Shell Special Characters (Shell Özel Karakterleri)
+
