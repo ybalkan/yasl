@@ -1148,24 +1148,31 @@ Projeyi geliştirirken klasör yapısını proje dokümanında yer alan
 bölümlere göre oluşturmaya karar verdim.
 
 ```text
-YASL/
-├── README.md
-├── .gitignore
+workspace/
+├── YASL/                     # Git Repository
+│   ├── README.md
+│   ├── .gitignore
+│   ├── starters/
+│   ├── main_course/
+│   └── dessert/
 │
-├── starters/
-│   ├── yasl_hw
-│   ├── yasl_aff_param
-│   ├── yasl_do
-│   ├── yasl_repeat
-│   ├── yasl_fact
-│   ├── yasl_split
-│   └── yasl_interactive
-│
-├── main_course/
-│   └── display_b64
-│
-└── dessert/
-    └── mandel
+└── yasl_resources/           # 42 tarafından verilen dosyalar
+    ├── interpreter/
+    │   ├── yasl_linux_x64
+    │   ├── yasl_linux_static
+    │   └── yasl_macos_x86_64
+    │
+    ├── manual/
+    │   └── yasl.0
+    │
+    └── samples/
+        ├── img1.rgb.b64
+        ├── img2.rgb.b64
+        ├── img3.rgb.b64
+        ├── img4.rgb.b64
+        ├── img5.rgb.b64
+        ├── faulty1.rgb.b64
+        └── faulty2.rgb.b64
 ```
 
 | Directory | Description |
@@ -1173,3 +1180,47 @@ YASL/
 | `starters/` | YASL diline alışmak için başlangıç alıştırmaları |
 | `main_course/` | Base64 ile kodlanmış görüntünün terminalde gösterilmesi |
 | `dessert/` | Mandelbrot kümesinin terminalde görüntülenmesi (Bonus) |
+
+## Provided Resources (Sağlanan Kaynaklar)
+
+Proje dokümanını inceleyerek bizden nelerin beklendiğini,
+hangi konuları öğrenmemiz gerektiğini ve nasıl bir süreçten
+geçeceğimizi genel hatlarıyla öğrendik.
+
+Artık geliştirme sürecine başlamadan önce 42 tarafından
+proje dokümanıyla birlikte bizlere sağlanan dosyaları
+incelemek istiyorum.
+
+Bu dosyaların isimlerine ilk baktığımda hangisinin ne işe
+yaradığı ve projenin hangi aşamasında kullanılacağı konusunda
+pek fazla bilgim yoktu.
+
+Bu nedenle öncelikle dosyaları tek tek inceleyerek kullanım
+amaçlarına göre gruplandırmaya karar verdim.
+
+### File Overview
+
+| File | Category | Description |
+|------|----------|-------------|
+| `yasl_linux_x64` | Interpreter | Linux için dinamik bağlantılı YASL yorumlayıcısı |
+| `yasl_linux_static` | Interpreter | Linux için statik bağlantılı YASL yorumlayıcısı |
+| `yasl_macos_x86_64` | Interpreter | Intel tabanlı macOS için YASL yorumlayıcısı |
+| `yasl.0` | Documentation | YASL programlama dilinin kullanım kılavuzu |
+| `img1.rgb.b64` | Sample | 32 × 32 RGB görüntü |
+| `img2.rgb.b64` | Sample | 64 × 64 RGB görüntü |
+| `img3.rgb.b64` | Sample | 245 × 245 RGB görüntü |
+| `img4.rgb.b64` | Sample | 160 × 160 RGB görüntü |
+| `img5.rgb.b64` | Sample | 180 × 180 RGB görüntü |
+| `faulty1.rgb.b64` | Invalid Sample | Kare görüntü oluşturmayan piksel verisi |
+| `faulty2.rgb.b64` | Invalid Sample | Geçersiz Base64 verisi |
+
+Toplamda 11 farklı dosyamız bulunuyor.
+
+- 3 adet YASL yorumlayıcısı
+- 1 adet YASL kullanım kılavuzu
+- 5 adet geçerli örnek görüntü
+- 2 adet hatalı test verisi
+
+Bu dosyaları kullanım amaçlarına göre gruplandırdığımıza göre
+artık her birinin ne işe yaradığını ve projemizde nasıl
+kullanacağımızı daha detaylı inceleyebiliriz.
