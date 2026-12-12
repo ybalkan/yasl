@@ -95,3 +95,44 @@ Gördüğümüz üzere Stack içerisine en son eklediğimiz eleman,
 çıkarma işlemi gerçekleştirdiğimizde ilk çıkan eleman oluyor.
 
 İşte bu çalışma prensibine LIFO diyoruz.
+
+### 3. Push ve Pop İşlemleri
+
+Stack'in ne olduğunu ve LIFO prensibiyle çalıştığını öğrendik.
+Peki Stack içerisine nasıl eleman ekliyor ve içerisinden nasıl
+eleman çıkarıyoruz?
+
+Bunun için iki temel işlemimiz bulunuyor.
+
+#### Push (Ekleme)
+
+Stack'in en üstüne (Top) yeni bir eleman ekleme işlemidir.
+Eklenen eleman Stack'in yeni Top elemanı olur.
+
+| İşlem | Stack (Bottom → Top) | Top |
+|-------|----------------------|-----|
+| Başlangıç | Boş | - |
+| Push(10) | 10 | 10 |
+| Push(20) | 10, 20 | 20 |
+| Push(30) | 10, 20, 30 | 30 |
+
+#### Pop (Çıkarma)
+
+Stack'in en üstünde (Top) bulunan elemanı çıkarma işlemidir.
+Çıkarılan elemanın altında bulunan eleman yeni Top elemanı olur.
+Stack tamamen boşaldığında ise Top elemanı kalmaz.
+
+| İşlem | Stack (Bottom → Top) | Çıkan Değer | Top |
+|-------|----------------------|-------------|-----|
+| Başlangıç | 10, 20, 30 | - | 30 |
+| Pop() | 10, 20 | 30 | 20 |
+| Pop() | 10 | 20 | 10 |
+| Pop() | Boş | 10 | - |
+
+Aslında daha önce Push_swap projesinde bu işlemleri kullanmıştık.
+
+- **pa:** Stack B'den Pop, Stack A'ya Push işlemi gerçekleştirir.
+- **pb:** Stack A'dan Pop, Stack B'ye Push işlemi gerçekleştirir.
+
+Yani bir Stack'ten başka bir Stack'e eleman aktarırken hem Pop
+hem de Push işlemini gerçekleştirmiş oluyoruz.
