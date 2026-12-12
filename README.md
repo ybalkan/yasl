@@ -597,3 +597,72 @@ testlerde geçerli parametreler sağlanacak.
 - Operator (Operatör)
 - Shell Special Characters (Shell Özel Karakterleri)
 
+### Exercise 03 - yasl_repeat
+
+Bu alıştırmada bizden komut satırından aldığımız her bir
+parametreyi belirli bir sayıda tekrar ederek yazdırmamız
+isteniyor.
+
+Tekrar sayımız ilk parametre olarak verilen start_num değeriyle
+başlayacak ve sonraki her parametre için bir artacak.
+
+#### Kullanım Şekli
+
+```bash
+./yasl_repeat <start_num> <value1> [<value2> [...]]
+```
+
+#### Beklenen Çıktılar
+
+```bash
+$> ./yasl_repeat 4 Bonjour "how are you ?"
+BonjourBonjourBonjourBonjour
+how are you ?how are you ?how are you ?how are you ?how are you ?
+$>
+```
+
+Yukarıdaki örnekte başlangıç değerimiz 4 olduğu için Bonjour
+ifadesini 4 kez, sonraki parametre olan "how are you ?" ifadesini
+ise 5 kez yazdırıyoruz.
+
+Şimdi proje dokümanında bulunan ikinci örneği inceleyelim.
+
+```bash
+$> ./yasl_repeat 1 "************" "******" "****" "---"
+************
+************
+************
+------------
+$>
+```
+
+İlk bakışta bütün satırların aynı uzunlukta olması biraz
+kafa karıştırıcı gelebilir.
+
+| Parametre | Karakter Sayısı | Tekrar Sayısı | Toplam |
+|-----------|-----------------|---------------|--------|
+| `************` | 12 | 1 | 12 |
+| `******` | 6 | 2 | 12 |
+| `****` | 4 | 3 | 12 |
+| `---` | 3 | 4 | 12 |
+
+Gördüğümüz üzere her parametrede tekrar sayımız bir artıyor
+ve her parametrenin tekrar işlemi tamamlandığında yeni bir
+satıra geçiyoruz.
+
+#### Hata Yönetimi
+
+- Başlangıç değeri kesinlikle pozitif olmalı.
+- Eksik parametreler kontrol edilmeli.
+- Geçersiz başlangıç değerleri kontrol edilmeli.
+- Hatalı parametreler durumunda hata mesajı yazdırılmalı.
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- Loops (Döngüler)
+- Nested Loops (İç İçe Döngüler)
+- Counter (Sayaç)
+- Increment (Artırma)
+- Input Validation (Girdi Doğrulama)
+- Error Handling (Hata Yönetimi)
+
