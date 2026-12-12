@@ -882,3 +882,75 @@ sunabilen etkileşimli bir çalışma modelidir.
 - Interactive Programming (Etkileşimli Programlama)
 - Dynamic Code Execution (Dinamik Kod Çalıştırma)
 - REPL (Read-Eval-Print Loop)
+
+## Chapter IV - Main Course (Ana Yemek)
+
+Başlangıç alıştırmalarımızın ardından artık projemizin asıl
+problemine geldik.
+
+Hatırlarsanız Chapter II bölümünde bizden Base64 ile kodlanmış
+bir görüntüyü terminal üzerinde görüntülememiz istendiğinden
+bahsetmiştim.
+
+Şimdi bu problemi biraz daha yakından inceleyelim.
+
+### display_b64
+
+Bizden standart girdiden (stdin) Base64 ile kodlanmış,
+24-bit RGB formatında kare bir görüntüyü temsil eden karakter
+dizisini okuyan ve bu görüntüyü terminal üzerinde görüntüleyen
+bir YASL scripti oluşturmamız isteniyor.
+
+Ancak burada dikkat etmemiz gereken önemli bir detay bulunuyor.
+
+Görüntümüz 24-bit RGB formatında olmasına rağmen terminal
+üzerinde görüntüleme işlemini standart 256 renk paletini
+kullanarak gerçekleştirmemiz gerekiyor.
+
+### Proje Gereksinimleri
+
+| Özellik | Değer |
+|---------|-------|
+| Script Name | display_b64 |
+| Programming Language | YASL |
+| Input | Standard Input (stdin) |
+| Encoding | Base64 |
+| Color Model | RGB |
+| Color Depth | 24-bit |
+| Image Shape | Square |
+| Terminal Colors | 256 |
+
+### Beklenen Çıktılar
+
+Proje dokümanında bizlere iki farklı örnek sunuluyor.
+
+#### Example 01 - 42
+
+```bash
+sh-3.2$ cat img1.rgb.b64 | ./display_b64
+Image received, nb pixels : 1024
+Found square : 32
+```
+
+![42 Terminal Output](assets/img1.jpg)
+
+#### Example 02 - Nyan Cat
+
+```bash
+sh-3.2$ cat img2.rgb.b64 | ./display_b64
+Image received, nb pixels : 4096
+Found square : 64
+```
+
+![Nyan Cat Terminal Output](assets/img2.jpg)
+
+İlk örneğimizde toplam 1024 pikselden oluşan 32 × 32 boyutunda
+bir görüntü, ikinci örneğimizde ise toplam 4096 pikselden oluşan
+64 × 64 boyutunda bir görüntü bulunuyor.
+
+Peki elimizde yalnızca Base64 ile kodlanmış bir karakter dizisi
+varken bu görüntüleri nasıl elde edeceğiz?
+
+Bunu anlayabilmek için öncelikle karşımıza çıkan yeni kavramları
+incelememiz gerekiyor.
+
