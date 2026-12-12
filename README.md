@@ -1310,3 +1310,115 @@ macOS için tek bir yorumlayıcı sağlanmışken Linux için
 iki farklı yorumlayıcı sağlanmış.
 
 Peki Static ve Dynamic arasındaki fark nedir?
+
+## Static Linking vs Dynamic Linking
+
+Linux için bizlere iki farklı YASL yorumlayıcısı sağlandığını
+görmüştük.
+
+- `yasl_linux_x64`
+- `yasl_linux_static`
+
+Peki aynı işletim sistemi ve aynı işlemci mimarisi için neden
+iki farklı yorumlayıcı bulunuyor?
+
+Bunu anlayabilmek için öncelikle Linking kavramını inceleyelim.
+
+### Linking (Bağlama) Nedir?
+
+Daha önce Libft projesinde oluşturduğumuz libft.a kütüphanesini
+hatırlayalım.
+
+Bu kütüphane içerisinde yazdığımız fonksiyonları başka bir
+projede kullanmak istediğimizde aşağıdaki gibi bir derleme
+işlemi gerçekleştiriyorduk.
+
+```bash
+cc main.c libft.a -o program
+```
+
+Burada kaynak kodumuz ile kütüphanemiz arasındaki bağlantıyı
+kuran araca Linker (Bağlayıcı), gerçekleştirilen işleme ise
+Linking (Bağlama) adı veriliyor.
+
+İki temel Linking yöntemi bulunuyor.
+
+### Static Linking (Statik Bağlama)
+
+Programın ihtiyaç duyduğu kütüphane kodlarının bağlama
+aşamasında çalıştırılabilir dosyanın içerisine dahil
+edilmesi işlemidir.
+
+Daha önce Libft projesinde oluşturduğumuz `.a` uzantılı
+kütüphaneler Static Library (Statik Kütüphane) olarak
+adlandırılır.
+
+#### Avantajları
+
+- Harici kütüphanelere olan bağımlılığı azaltır.
+- Kütüphane sürümlerinden kaynaklanan uyumluluk sorunlarını azaltır.
+- Uyumlu sistemler arasında taşınabilirliği kolaylaştırabilir.
+
+#### Dezavantajları
+
+- Çalıştırılabilir dosya boyutu genellikle daha büyüktür.
+- Kütüphane güncellemeleri için yeniden bağlama gerekir.
+
+### Dynamic Linking (Dinamik Bağlama)
+
+Programın ihtiyaç duyduğu paylaşımlı kütüphanelerin program
+yüklenirken veya çalışırken kullanılmasına dayanan bağlama
+yöntemidir.
+
+Linux işletim sisteminde bulunan `.so` uzantılı kütüphaneler
+Shared Library (Paylaşımlı Kütüphane) olarak adlandırılır.
+
+#### Avantajları
+
+- Çalıştırılabilir dosya boyutu genellikle daha küçüktür.
+- Birden fazla program aynı kütüphaneyi paylaşabilir.
+- Uyumlu kütüphane güncellemelerinden yeniden derleme
+  gerektirmeden yararlanılabilir.
+
+#### Dezavantajları
+
+- Sistem kütüphanelerine bağımlıdır.
+- Kütüphane eksikliği veya sürüm uyuşmazlığı yaşanabilir.
+
+### Static vs Dynamic
+
+| Özellik | Static | Dynamic |
+|---------|--------|---------|
+| Kütüphane Uzantısı (Linux) | .a | .so |
+| Dosya Boyutu | Genellikle büyük | Genellikle küçük |
+| Harici Kütüphane Bağımlılığı | Düşük | Yüksek |
+| Kütüphane Paylaşımı | Sınırlı | Mevcut |
+| YASL Interpreter | yasl_linux_static | yasl_linux_x64 |
+
+### Dosyaların İncelenmesi
+
+Peki elimizdeki dosyaların hangi bağlama yöntemiyle
+oluşturulduğunu nasıl öğrenebiliriz?
+
+Linux üzerinde bulunan file komutunu kullanarak dosyalar
+hakkında bilgi edinebiliriz.
+
+```bash
+file yasl_linux_x64
+file yasl_linux_static
+```
+
+Çıktılarda özellikle aşağıdaki ifadelere dikkat edelim.
+
+- `dynamically linked` → Dinamik olarak bağlanmış.
+- `statically linked` → Statik olarak bağlanmış.
+
+### Hangi Yorumlayıcıyı Kullanacağım?
+
+Geliştirme sürecinde Linux işletim sistemi kullanacağım için
+iki farklı yorumlayıcı arasında seçim yapmam gerekiyor.
+
+Harici kütüphane bağımlılıklarını azaltmak ve farklı Linux
+bilgisayarlarında karşılaşabileceğim kütüphane uyumluluk
+problemlerini en aza indirmek amacıyla `yasl_linux_static`
+dosyasını kullanmaya karar verdim.
