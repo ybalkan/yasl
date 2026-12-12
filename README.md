@@ -1523,3 +1523,83 @@ Bu kılavuzu adım adım inceleyerek YASL'ın kendine özgü
 çalışma mantığını, komutlarını ve söz dizimini öğrenmeye
 başlayabiliriz.
 
+## YASL History (YASL'ın Tarihçesi)
+
+YASL programlama dilini öğrenmeye başlamadan önce bu dilin
+kim tarafından, ne zaman ve hangi amaçla geliştirildiğini
+merak ettim.
+
+Bunun üzerine yasl.0 dosyasının HISTORY bölümünü incelemeye
+karar verdim.
+
+Ancak daha ilk cümlede oldukça ilginç bir detayla karşılaştım.
+
+### YASL'ın Açılımı
+
+Hatırlarsanız projenin başında YASL'ın açılımını proje
+dokümanından öğrenmiştik.
+
+Kullanım kılavuzunu incelediğimde ise farklı bir açılımla
+karşılaştım.
+
+| Source | Acronym |
+|--------|---------|
+| Subject | Yet Another Stack Language |
+| Manual | Yasl is an Accounting Stack Language |
+
+- **Yet Another Stack Language**
+
+  Bir başka yığın tabanlı programlama dili.
+
+- **Yasl is an Accounting Stack Language**
+
+  YASL, yığın tabanlı bir muhasebe dilidir.
+
+Burada dikkatimi çeken bir diğer detay ise ikinci açılımın
+kendi içerisinde tekrar YASL ismini barındırması oldu.
+
+Bu isimlendirme yöntemine Recursive Acronym (Özyinelemeli
+Kısaltma) adı veriliyor.
+
+Daha önce karşılaşmış olabileceğimiz birkaç örneği inceleyelim.
+
+| Acronym | Meaning |
+|---------|---------|
+| GNU | GNU's Not Unix |
+| PHP | PHP Hypertext Preprocessor |
+| YASL | Yasl is an Accounting Stack Language |
+
+### YASL'ın Geliştirilme Amacı
+
+YASL kullanım kılavuzunda aktarılan tarihçeye göre bu dil,
+Digital Equipment Corporation (DEC) tarafından Güney Afrika'da
+OSF/1 işletim sistemini kullanan muhasebe yöneticileri için
+geliştirilmiş.
+
+Temel amacı, bilişim alanında uzman olmayan kullanıcıların
+muhasebe ve finans işlemlerini gerçekleştirebilmesini
+sağlamakmış.
+
+Hatta yerel vergi ve oran hesaplamalarını gerçekleştirebilmek
+için özel bir standart kütüphane de geliştirilmiş.
+
+Kılavuzda bu kütüphanenin 1998 yılında Compaq'ın DEC'i satın
+alması sırasında muhtemelen kaybolduğu belirtiliyor.
+
+### General Information
+
+| Property | Description |
+|----------|-------------|
+| Developer | Digital Equipment Corporation (DEC) |
+| Original Purpose | Accounting and Financial Operations |
+| Operating System | OSF/1 |
+| Programming Paradigm | Multiple Reversed Stack |
+| Execution Model | Interpreted |
+| Manual Date | March 4, 2022 |
+
+Muhasebe ve finans işlemleri için geliştirildiği anlatılan
+bir programlama diliyle Base64 formatındaki görüntüleri
+işleyecek ve Mandelbrot fraktalı oluşturacak olmamız
+açıkçası oldukça ilgimi çekti.
+
+Bakalım YASL bizlere ne gibi imkanlar sunuyor.
