@@ -1002,3 +1002,65 @@ kavramları sırasıyla inceleyeceğim.
 Bu kavramları öğrendikten sonra Base64 formatında aldığımız
 bir verinin terminal üzerinde nasıl bir görüntüye dönüştüğünü
 adım adım inceleyebileceğiz.
+
+## Chapter V - Dessert (Bonuslar)
+
+Hatırlarsanız projenin başında 42'nin bu projeyi bir yemek
+menüsüne benzettiğinden bahsetmiştim.
+
+Başlangıçları ve ana yemeği geride bıraktığımıza göre artık
+tatlıya geçebiliriz.
+
+### mandel
+
+Projemizin bonus bölümünde bizden Mandelbrot kümesini terminal
+üzerinde görüntüleyen bir YASL scripti oluşturmamız isteniyor.
+
+Peki Mandelbrot kümesi nedir?
+
+Mandelbrot kümesi, karmaşık sayılar düzleminde belirli bir
+matematiksel işlemin tekrarlanmasıyla tanımlanan ve oldukça
+karmaşık görsel desenler oluşturan bir fraktaldır.
+
+Bir önceki bölümde hazır bir görüntüyü Base64 formatından
+çözümleyerek terminal üzerinde görüntülememiz isteniyordu.
+
+Bu bölümde ise görüntüyü matematiksel hesaplamalar sonucunda
+kendimiz oluşturacağız.
+
+### Proje Gereksinimleri
+
+| Özellik | Değer |
+|---------|-------|
+| Script Name | mandel |
+| Programming Language | YASL |
+| Fractal | Mandelbrot Set |
+| Output | Terminal |
+
+### Ek Puan Kazandıran Özellikler
+
+- Görüntünün boyutlarının komut satırı parametreleriyle
+  belirlenebilmesi.
+- Oluşturulan fraktalın renklendirilmesi.
+
+### Beklenen Çıktı
+
+```bash
+sh-3.2$ ./mandel 250 70
+```
+
+![Mandelbrot Set](assets/mandel.jpg)
+
+### Öğrenmemiz Gereken Kavramlar
+
+- Fractals (Fraktallar)
+- Mandelbrot Set (Mandelbrot Kümesi)
+- Complex Numbers (Karmaşık Sayılar)
+- Complex Plane (Karmaşık Sayılar Düzlemi)
+- Iteration (Yineleme)
+- Escape Time Algorithm (Kaçış Zamanı Algoritması)
+- Coordinate Mapping (Koordinat Eşleme)
+- Fractal Coloring (Fraktal Renklendirme)
+
+Bakalım yalnızca matematiksel işlemler gerçekleştirerek terminal
+üzerinde nasıl böyle bir görüntü elde edebileceğiz?
