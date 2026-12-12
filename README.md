@@ -1075,38 +1075,64 @@ görevleri bu bölümden takip edebilirsiniz.
 - [x] Proje dokümanının incelenmesi
 - [x] Temel Stack kavramlarının araştırılması
 - [x] Proje gereksinimlerinin belirlenmesi
+- [x] Proje mimarisinin belirlenmesi
 - [ ] YASL kılavuzunun incelenmesi
 - [ ] YASL çalışma ortamının hazırlanması
 
-### Starters
+### Chapter III - Starters
 
-- [ ] Exercise 00 - yasl_hw
-- [ ] Exercise 01 - yasl_aff_param
-- [ ] Exercise 02 - yasl_do
-- [ ] Exercise 03 - yasl_repeat
-- [ ] Exercise 04 - yasl_fact
-- [ ] Exercise 05 - yasl_split
-- [ ] Exercise 06 - yasl_interactive
+- [ ] Exercise 00 - `yasl_hw`
+- [ ] Exercise 01 - `yasl_aff_param`
+- [ ] Exercise 02 - `yasl_do`
+- [ ] Exercise 03 - `yasl_repeat`
+- [ ] Exercise 04 - `yasl_fact`
+- [ ] Exercise 05 - `yasl_split`
+- [ ] Exercise 06 - `yasl_interactive`
 
-### Main Course
+### Chapter IV - Main Course
 
-- [ ] Base64 Decoding
-- [ ] RGB Data Processing
-- [ ] ANSI 256 Color Conversion
-- [ ] Terminal Rendering
-- [ ] display_b64
+- [ ] `display_b64`
+  - [ ] Base64 Decoding
+  - [ ] RGB Data Processing
+  - [ ] Image Dimension Calculation
+  - [ ] ANSI 256 Color Conversion
+  - [ ] Terminal Rendering
 
-### Dessert (Bonus)
+### Chapter V - Dessert (Bonus)
 
-- [ ] Mandelbrot Set
-- [ ] Custom Image Dimensions
-- [ ] Fractal Coloring
+- [ ] `mandel`
+  - [ ] Mandelbrot Set
+  - [ ] Custom Image Dimensions
+  - [ ] Fractal Coloring
 
-### Testing & Evaluation
+## Project Structure
 
-- [ ] Functional Tests
-- [ ] Error Handling Tests
-- [ ] Edge Case Tests
-- [ ] Final Documentation
-- [ ] Project Evaluation
+Projeyi geliştirirken klasör yapısını proje dokümanında yer alan
+bölümlere göre oluşturmaya karar verdim.
 
+```text
+YASL/
+├── README.md
+├── .gitignore
+│
+├── starters/
+│   ├── yasl_hw
+│   ├── yasl_aff_param
+│   ├── yasl_do
+│   ├── yasl_repeat
+│   ├── yasl_fact
+│   ├── yasl_split
+│   └── yasl_interactive
+│
+├── main_course/
+│   └── display_b64
+│
+└── dessert/
+    └── mandel
+```
+
+| Directory | Description |
+|-----------|-------------|
+| `starters/` | YASL diline alışmak için başlangıç alıştırmaları |
+| `main_course/` | Base64 ile kodlanmış görüntünün terminalde gösterilmesi |
+| `dessert/` | Mandelbrot kümesinin terminalde görüntülenmesi (Bonus) |
