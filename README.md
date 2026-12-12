@@ -666,3 +666,70 @@ satıra geçiyoruz.
 - Input Validation (Girdi Doğrulama)
 - Error Handling (Hata Yönetimi)
 
+### Exercise 04 - yasl_fact
+
+Bu alıştırmada bizden komut satırından aldığımız bir sayının
+faktöriyelini hesaplamamız isteniyor.
+
+Daha önce C Piscine sürecinde karşılaştığımız iterative_factorial
+ve recursive_factorial alıştırmalarını hatırlayabiliriz.
+
+#### Kullanım Şekli
+
+```bash
+./yasl_fact <num>
+```
+
+#### Beklenen Çıktı
+
+```bash
+$> ./yasl_fact 10
+3628800
+$>
+```
+
+Faktöriyel işlemini küçük bir örnekle hatırlayalım.
+
+5! = 5 × 4 × 3 × 2 × 1 = 120
+
+| Sayı | Faktöriyel |
+|------|------------|
+| 0! | 1 |
+| 1! | 1 |
+| 2! | 2 |
+| 3! | 6 |
+| 4! | 24 |
+| 5! | 120 |
+| 10! | 3628800 |
+
+Proje dokümanında özellikle iki kavram üzerinde duruluyor.
+
+- **Recursion (Özyineleme)**
+
+  Bir fonksiyonun kendi kendisini çağırarak daha küçük
+  alt problemler üzerinden sonuca ulaşmasıdır.
+
+- **Overflow (Taşma)**
+
+  Bir işlem sonucunda elde edilen değerin kullanılan veri
+  tipinin temsil edebileceği değer aralığını aşmasıdır.
+
+Faktöriyel işleminin oldukça hızlı büyüyen sonuçlar üretmesi
+sebebiyle taşma durumunu da kontrol etmemiz gerekiyor.
+
+#### Hata Yönetimi
+
+- Negatif sayılar kontrol edilmeli.
+- Sayısal olmayan parametreler kontrol edilmeli.
+- Geçersiz parametre sayısı kontrol edilmeli.
+- Overflow durumu kontrol edilmeli.
+- 0! değerinin 1 olduğu unutulmamalı.
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- Factorial (Faktöriyel)
+- Recursion (Özyineleme)
+- Base Case (Temel Durum)
+- Recursive Case (Özyinelemeli Durum)
+- Integer Overflow (Tam Sayı Taşması)
+- Input Validation (Girdi Doğrulama)
