@@ -67,3 +67,31 @@ Top -> │  30  │
 Bu yapıda bir elemana erişmek için öncelikle onun üzerinde bulunan
 elemanları çıkarmamız gerekir. Örneğin 10 değerini çıkarmak için
 sırasıyla 30 ve 20 değerlerini çıkarmalıyız.
+
+### 2. LIFO (Last In, First Out) Nedir?
+
+Stack veri yapısının ne olduğunu öğrendiğimize göre şimdi bu yapının
+hangi prensiple çalıştığına bakalım.
+
+Daha öncede Codexion projeseinde (LIFO kavramı ile karşılaşmıştık) -> LIFO (Last In, First Out), Türkçe karşılığıyla "Son Giren İlk Çıkar",
+Stack veri yapısının temel çalışma prensibidir.
+
+Bir önceki örnekte olduğu gibi Stack içerisine sırasıyla 10, 20 ve 30
+değerlerini eklediğimizi düşünelim.
+
+| İşlem | Stack (Bottom → Top) | Çıkan Değer |
+|-------|----------------------|-------------|
+| 10 ekle | 10 | - |
+| 20 ekle | 10, 20 | - |
+| 30 ekle | 10, 20, 30 | - |
+| Eleman çıkar | 10, 20 | 30 |
+| Eleman çıkar | 10 | 20 |
+| Eleman çıkar | Boş | 10 |
+
+- **Giriş sırası:** 10 → 20 → 30
+- **Çıkış sırası:** 30 → 20 → 10
+
+Gördüğümüz üzere Stack içerisine en son eklediğimiz eleman,
+çıkarma işlemi gerçekleştirdiğimizde ilk çıkan eleman oluyor.
+
+İşte bu çalışma prensibine LIFO diyoruz.
