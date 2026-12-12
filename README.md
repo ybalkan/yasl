@@ -387,3 +387,41 @@ farklı sonuçlar elde ettik.
 bulunduğunu düşünürsek verilerimizi hangi Stack içerisinde,
 hangi sırayla tutacağımızı ve nasıl işleyeceğimizi iyi planlamamız
 gerekecek.
+
+### 3. Projenin Aşamaları
+
+Projemizin amacını öğrendiğimize göre artık bizi nasıl bir sürecin
+beklediğine bakalım.
+
+42, bu projeyi oldukça eğlenceli bir şekilde yemek menüsüne
+benzeterek üç farklı aşamaya ayırmış.
+
+#### Starters (Başlangıçlar)
+
+İlk aşamada YASL programlama diline alışabilmemiz için küçük
+akademik alıştırmalar gerçekleştireceğiz.
+
+Bu alıştırmalar final notumuzun küçük bir kısmını oluştursa da
+sonraki aşamaları başarıyla tamamlayabilmemiz için oldukça
+önemli bir yere sahip.
+
+#### Main Course (Ana Yemek)
+
+Gelelim projemizin asıl problemine.
+
+Bizden YASL programlama dilini kullanarak Base64 ile kodlanmış
+bir görüntüyü terminal üzerinde görüntülememiz isteniyor.
+
+Burada ise karşımıza yeni bir kavram çıkıyor.
+
+- Base64 Encoding (Base64 Kodlama)
+
+İlerleyen bölümlerde Base64'ün ne olduğunu, nasıl çalıştığını ve
+bir görüntünün terminal üzerinde nasıl görüntülenebileceğini
+detaylı olarak inceleyeceğim.
+
+#### Dessert (Tatlı)
+
+Son olarak projenin sonunda bizi ek bir görev bekliyor.
+
+Bakalım ana yemeği bitirdikten sonra tatlıya yerimiz kalacak mı?
