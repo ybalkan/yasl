@@ -1603,3 +1603,123 @@ işleyecek ve Mandelbrot fraktalı oluşturacak olmamız
 açıkçası oldukça ilgimi çekti.
 
 Bakalım YASL bizlere ne gibi imkanlar sunuyor.
+
+## Multiple Reversed Stack Concept
+
+Hatırlarsanız projenin başında Reversed Stacks kavramını
+incelemiş ancak YASL'a özgü çalışma mantığını kullanım
+kılavuzunu inceledikten sonra ele alacağımızı belirtmiştim.
+
+Artık bu sorunun cevabını öğrenebiliriz.
+
+### Multiple Stacks
+
+YASL kullanım kılavuzunda belirtilen bilgilere göre çalışma
+ortamında varsayılan olarak 10 farklı Stack bulunuyor.
+
+Daha önce Push_swap projesinde Stack A ve Stack B olmak üzere
+iki farklı yığın kullanıyorduk.
+
+YASL'da ise bu yığınlar sayısal olarak ifade ediliyor.
+
+| Stack | Description |
+|-------|-------------|
+| Stack 0 | Default Input / Output Stack |
+| Stack 1 | Available |
+| Stack 2 | Available |
+| Stack 3 | Available |
+| Stack 4 | Available |
+| Stack 5 | Available |
+| Stack 6 | Available |
+| Stack 7 | Available |
+| Stack 8 | Available |
+| Stack 9 | Available |
+
+Program çalışmaya başladığında varsayılan giriş ve çıkış
+yığını Stack 0 olarak belirleniyor.
+
+### Reversed Stacks
+
+Peki projenin başından beri karşımıza çıkan Reversed Stack
+kavramı tam olarak ne anlama geliyor?
+
+YASL'da Stack yapısı yukarı doğru büyüyor ve Push ile Pop
+işlemleri Stack'in tabanından (Base) gerçekleştiriliyor.
+
+Bunu daha iyi anlayabilmek için klasik Stack gösterimiyle
+YASL'ın Stack gösterimini karşılaştıralım.
+
+Her iki Stack içerisine de sırasıyla 10, 20 ve 30 değerlerini
+eklediğimizi düşünelim.
+
+| Position | Normal Stack | YASL Reversed Stack |
+|----------|--------------|---------------------|
+| Upper | 30 | 10 |
+| Middle | 20 | 20 |
+| Lower | 10 | 30 |
+
+Klasik Stack gösteriminde işlemler üst taraftan gerçekleştirilirken
+YASL'da bu işlemler tabandan gerçekleştiriliyor.
+
+Peki bu durum LIFO prensibini değiştiriyor mu?
+
+| Operation | Normal Stack | YASL Reversed Stack |
+|-----------|--------------|---------------------|
+| Push Order | 10, 20, 30 | 10, 20, 30 |
+| First Pop | 30 | 30 |
+| Second Pop | 20 | 20 |
+| Third Pop | 10 | 10 |
+
+Gördüğümüz üzere her iki durumda da en son eklenen eleman
+ilk olarak çıkarılıyor.
+
+Dolayısıyla Reversed Stack yapısında da LIFO prensibi
+geçerliliğini koruyor.
+
+### Push Operation Example
+
+Şimdi YASL kullanım kılavuzunda verilen örneği inceleyelim.
+
+| Before Push | After Push(11) |
+|-------------|----------------|
+| "Hello" | "Hello" |
+| "World" | "World" |
+| 17 | 17 |
+| 1.0 | 1.0 |
+| | 11 |
+
+Stack içerisine 11 değerini eklediğimizde yeni elemanımız
+Stack'in tabanına yerleşiyor.
+
+Bir Pop işlemi gerçekleştirdiğimizde ise ilk olarak
+11 değeri çıkarılacaktır.
+
+Ancak bu örnekte dikkatimi çeken bir diğer konu ise aynı
+Stack içerisinde farklı veri tiplerinin bulunması oldu.
+
+### Supported Data Types
+
+YASL içerisinde her Stack dört farklı veri tipini
+desteklemektedir.
+
+| Data Type | Description | Example |
+|-----------|-------------|---------|
+| Integer | Tam sayı | 42 |
+| String | Karakter dizisi | "Hello" |
+| Float | Ondalıklı sayı | 1.0 |
+| List | Liste | Değerler topluluğu |
+
+Daha önce Push_swap projesinde yalnızca Integer değerler
+üzerinden işlemler gerçekleştiriyorduk.
+
+YASL'da ise aynı Stack içerisinde farklı veri tiplerini
+saklayabiliyor ve desteklenen durumlarda bu veri tipleri
+arasında işlemler gerçekleştirebiliyoruz.
+
+Ancak birbiriyle uyumsuz veri tipleri arasında işlem
+gerçekleştirmeye çalıştığımızda YASL yorumlayıcısı hata
+vererek programın çalışmasını durduruyor.
+
+Peki elimizde 10 farklı Stack bulunuyorsa hangi Stack
+üzerinde işlem gerçekleştireceğimizi nasıl belirleyeceğiz?
+
