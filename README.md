@@ -1101,6 +1101,21 @@ Bakalım yalnızca matematiksel işlemler gerçekleştirerek terminal
   - [Proje Gereksinimleri](#proje-gereksinimleri-1)
   - [Ek Puan Kazandıran Özellikler](#ek-puan-kazandıran-özellikler)
   - [Beklenen Çıktı](#beklenen-çıktı-4)
+  - [Provided Resources](#provided-resources-sağlanan-kaynaklar)
+- [YASL Interpreter](#yasl-interpreter-yorumlayıcı)
+- [Static Linking vs Dynamic Linking](#static-linking-vs-dynamic-linking)
+- [YASL Manual](#yasl-manual-kullanım-kılavuzu)
+- [YASL History](#yasl-history-yaslın-tarihçesi)
+- [Multiple Reversed Stack Concept](#multiple-reversed-stack-concept)
+- [Stack Selector](#stack-selector-yığın-seçici)
+- [Operation Modifiers](#operation-modifiers-i̇şlem-değiştiricileri)
+- [Push Operations & Data Types](#push-operations--data-types)
+- [Operators](#operators)
+- [Subsets, Functions & Control Structures](#subsets-functions--control-structures)
+- [Standard Library](#standard-library)
+- [Installation & Setup](#installation--setup)
+- [Usage & Execution](#usage--execution)
+- [Development Journey](#development-journey)
 
 ## Project Progress
 
@@ -2066,3 +2081,879 @@ yazdırdık.
 - % değiştiricisi işlemin kullandığı parametreleri korur.
 - % değiştiricisi, # ve dinamik Stack Selector ifadelerinin
   Stack içerisinden aldığı değerleri korumaz.
+
+  ## Push Operations & Data Types
+
+Şimdiye kadar Stack yapısını, Stack seçimini ve işlemlerimizin
+davranışlarını nasıl değiştirebileceğimizi öğrendik.
+
+Peki YASL içerisinde bir Stack'e nasıl veri ekliyoruz ve
+hangi veri tiplerini kullanabiliyoruz?
+
+YASL'da bir değeri tek başına yazmamız, o değerin mevcut
+Stack içerisine eklenmesi için yeterlidir.
+
+### Integer
+
+Tam sayı değerlerini ifade eder.
+
+```text
+42
+10
+-5
+```
+
+Bu ifadeler sırasıyla mevcut Stack içerisine eklenir.
+
+| Operation | Stack |
+|-----------|-------|
+| 42 | 42 |
+| 10 | 42, 10 |
+| -5 | 42, 10, -5 |
+
+### Float
+
+Ondalıklı sayıları ifade eder.
+
+```text
+3.14
+42.5
+1.0
+```
+
+### String
+
+Karakter dizilerini ifade eder. String değerleri çift
+tırnak içerisinde tanımlanır.
+
+```text
+"Hello"
+"World"
+"42 Kocaeli"
+"Hello world\n"
+```
+
+Daha önce C programlama dilinde kullandığımız bazı özel
+karakter gösterimlerini YASL içerisinde de kullanabiliyoruz.
+
+| Character | Description |
+|-----------|-------------|
+| `\n` | New Line |
+| `\t` | Horizontal Tab |
+| `\"` | Double Quote |
+| `\\` | Backslash |
+
+### List
+
+Birden fazla değeri tek bir yapı içerisinde saklamamızı sağlar.
+
+Ancak burada dikkat etmemiz gereken bir nokta bulunuyor.
+
+YASL kullanım kılavuzuna göre Integer, Float ve String
+değerlerini doğrudan Stack içerisine ekleyebiliyoruz.
+List oluşturmak için ise mevcut Stack elemanlarını
+kullanmamız gerekiyor.
+
+```text
+10
+20
+30
+3
+[]
+```
+
+Burada 3 değeri listeye dahil edilecek eleman sayısını,
+[] operatörü ise liste oluşturma işlemini ifade ediyor.
+
+Oluşturduğumuz listenin eleman sayısını öğrenmek için
+aşağıdaki işlemi gerçekleştirebiliriz.
+
+```text
+10 20 30 3 []
+[#]
+print
+```
+
+Output:
+
+```text
+3
+```
+
+### Data Types Overview
+
+| Data Type | Example | Direct Push |
+|-----------|---------|-------------|
+| Integer | `42` | Yes |
+| Float | `3.14` | Yes |
+| String | `"Hello"` | Yes |
+| List | `10 20 30 3 []` | No |
+
+## Operators
+
+Artık Stack içerisine nasıl veri ekleyeceğimizi öğrendiğimize
+göre bu veriler üzerinde hangi işlemleri gerçekleştirebileceğimizi
+inceleyebiliriz.
+
+YASL içerisinde aritmetik işlemlerden Stack yönetimine kadar
+birçok farklı operatör bulunuyor.
+
+### Arithmetic Operators
+
+Aritmetik işlemler gerçekleştirmek için kullanılır.
+
+| Operator | Description | Example | Result |
+|----------|-------------|---------|--------|
+| `+` | Addition | `10 5 +` | 15 |
+| `-` | Subtraction | `10 5 -` | 5 |
+| `*` | Multiplication | `10 5 *` | 50 |
+| `/` | Division | `10 5 /` | 2 |
+| `%` | Modulo | `10 3 %` | 1 |
+
+```text
+10
+20
++
+print
+```
+
+Output:
+
+```text
+30
+```
+
+Burada özellikle çıkarma, bölme ve mod alma işlemlerinde
+değerlerin Stack içerisine eklenme sırasına dikkat etmemiz
+gerekiyor.
+
+### Comparison Operators
+
+İki değer arasında karşılaştırma gerçekleştirmek için kullanılır.
+
+| Operator | Description |
+|----------|-------------|
+| `<` | Less Than |
+| `>` | Greater Than |
+| `<=` | Less Than or Equal |
+| `>=` | Greater Than or Equal |
+| `==` | Equal To |
+| `!=` | Not Equal To |
+
+```text
+84
+24
+>
+print
+```
+
+Output:
+
+```text
+1
+```
+
+### Stack Operators
+
+Stack içerisindeki elemanları yönetmemizi sağlayan operatörlerdir.
+
+| Operator | Name | Description |
+|----------|------|-------------|
+| `#` | Count | Stack içerisindeki eleman sayısını ekler. |
+| `!` | Drop | İlk elemanı siler. |
+| `=` | Duplicate | İlk elemanı kopyalar. |
+| `^` | Roll | Belirtilen sayıdaki elemanı döndürür. |
+| `!^` | Unroll | Elemanları ters yönde döndürür. |
+
+#### Count (#)
+
+Stack içerisinde kaç eleman bulunduğunu öğrenmemizi sağlar.
+
+Başlangıçta boş bir Stack kullandığımızı düşünelim.
+
+```text
+10
+20
+30
+#
+print
+```
+
+Output:
+
+```text
+3
+```
+
+#### Drop (!)
+
+Stack'in işlem yapılan ucundaki elemanı siler.
+
+```text
+10
+20
+!
+print
+```
+
+Output:
+
+```text
+10
+```
+
+#### Duplicate (=)
+
+Stack'in işlem yapılan ucundaki elemanı kopyalar.
+
+```text
+42
+=
+print
+print
+```
+
+Output:
+
+```text
+4242
+```
+
+Bu operatör sayesinde bir değeri kaybetmeden farklı işlemlerde
+kullanabiliriz.
+
+#### Roll (^) and Unroll (!^)
+
+Stack içerisindeki belirli sayıdaki elemanın konumunu
+döngüsel olarak değiştirmemizi sağlar.
+
+Buradaki mantığı daha önce Push_swap projesinde kullandığımız
+rotate ve reverse rotate işlemlerine benzetebiliriz.
+
+### Logical Operators
+
+Mantıksal işlemler gerçekleştirmek için kullanılır.
+
+| Operator | Description |
+|----------|-------------|
+| `&&` | Logical AND |
+| `\|\|` | Logical OR |
+| `~~` | Logical NOT |
+
+### Bitwise Operators
+
+Veriler üzerinde bit seviyesinde işlem gerçekleştirmemizi sağlar.
+
+| Operator | Description |
+|----------|-------------|
+| `&` | Bitwise AND |
+| `\|` | Bitwise OR |
+| `~` | Bitwise NOT |
+| `<<` | Left Shift |
+| `>>` | Right Shift |
+
+Özellikle Base64 Decoding işlemlerini gerçekleştirirken bit
+seviyesindeki operatörlerden yararlanabiliriz.
+
+### List Operators
+
+Liste oluşturmak, parçalamak ve içerisindeki elemanlara
+erişmek için kullanılır.
+
+| Operator | Description |
+|----------|-------------|
+| `[]` | List oluşturur. |
+| `][` | Listeyi Stack elemanlarına ayırır ve eleman sayısını ekler. |
+| `[#]` | Listenin eleman sayısını verir. |
+| `]#[` | Belirtilen indeksteki elemanı çıkarır. |
+
+### Operator vs Modifier
+
+Daha önce Operation Modifiers bölümünde karşılaştığımız bazı
+karakterlerin birden fazla görevi olduğunu fark etmiş
+olabilirsiniz.
+
+| Syntax | Type | Description |
+|--------|------|-------------|
+| `#` | Operator | Count |
+| `#print` | Modifier + Operation | Repeat Print |
+| `%` | Operator | Modulo |
+| `%+` | Modifier + Operation | Keep Parameters |
+| `!` | Operator | Drop |
+| `#!` | Modifier + Operation | Repeat Drop |
+
+Dolayısıyla bir karakterin görevini belirlerken hangi bağlamda
+kullanıldığına dikkat etmemiz gerekiyor.
+
+## Subsets, Functions & Control Structures
+
+Şimdiye kadar öğrendiğimiz operatörlerle birçok farklı işlem
+gerçekleştirebiliyoruz.
+
+Ancak programlarımız büyüdükçe işlemlerimizi gruplandırmaya,
+tekrar kullanılabilir hale getirmeye ve programın çalışma
+akışını kontrol etmeye ihtiyaç duyacağız.
+
+### Subset
+
+Birden fazla işlemi tek bir işlem gibi kullanmamızı sağlayan
+yapıdır.
+
+YASL içerisinde parantez kullanılarak oluşturulur.
+
+#### Syntax
+
+```text
+( <operation> <operation> ... )
+```
+
+#### Example
+
+```text
+( 10 20 + print )
+```
+
+Output:
+
+```text
+30
+```
+
+Bu yapı özellikle koşul ifadelerinde ve döngülerde birden
+fazla işlemi birlikte gerçekleştirmek istediğimizde oldukça
+kullanışlı olacaktır.
+
+### Functions
+
+Daha önce C ve Python programlama dillerinde kullandığımız
+fonksiyon mantığını YASL içerisinde de kullanabiliyoruz.
+
+Fonksiyon oluşturmak için süslü parantezlerden yararlanıyoruz.
+Fonksiyonun ismi ise kapatılan süslü parantezin ardından
+belirtiliyor.
+
+#### Syntax
+
+```text
+{ <operation> <operation> ... } <function_name>
+```
+
+#### Example
+
+```text
+{ = * } square
+
+5
+square
+print
+```
+
+Output:
+
+```text
+25
+```
+
+Yukarıdaki örnekte bir sayının karesini hesaplayan square
+isimli bir fonksiyon oluşturduk.
+
+| Operation | Stack |
+|-----------|-------|
+| 5 | 5 |
+| = | 5, 5 |
+| * | 25 |
+| print | - |
+
+Fonksiyon içerisinde öncelikle sayıyı Duplicate operatörüyle
+kopyaladık. Ardından iki değeri çarparak sayının karesini
+elde ettik.
+
+Tanımladığımız fonksiyonları aynı kapsam (scope) içerisinde
+isimlerini kullanarak tekrar çağırabiliriz.
+
+### Control Structures
+
+Programın hangi işlemleri hangi koşullarda ve kaç defa
+gerçekleştireceğini belirlememizi sağlar.
+
+YASL içerisinde iki temel kontrol yapısı bulunuyor.
+
+- Test Structure (Koşul Yapısı)
+- Loop Structure (Döngü Yapısı)
+
+### Conditional Statements (?)
+
+Daha önce kullandığımız if ve else yapılarına benzer bir
+çalışma mantığına sahiptir.
+
+#### Syntax
+
+```text
+? <operation>
+```
+
+```text
+? <operation> : <operation>
+```
+
+Stack içerisinden alınan koşul doğruysa ilk işlem,
+yanlışsa varsa ikinci işlem gerçekleştirilir.
+
+#### Example
+
+```text
+84 24 >
+? ( "True\n" print )
+: ( "False\n" print )
+```
+
+Output:
+
+```text
+True
+```
+
+Bu örnekte 84 sayısının 24 sayısından büyük olup olmadığını
+kontrol ettik.
+
+Karşılaştırma sonucumuz doğru olduğu için ilk Subset
+içerisindeki işlemler gerçekleştirildi.
+
+### Loops (@)
+
+Belirli bir koşul sağlandığı sürece işlemleri tekrar
+gerçekleştirmemizi sağlar.
+
+#### Syntax
+
+```text
+@ <operation>
+```
+
+#### Example
+
+```text
+3
+=
+@ (
+    = print
+    1 -
+    =
+)
+!
+```
+
+Output:
+
+```text
+321
+```
+
+Bu örnekte 3 sayısından başlayarak geriye doğru sayan
+bir döngü oluşturduk.
+
+| Iteration | Printed Value | Remaining Counter |
+|-----------|---------------|-------------------|
+| 1 | 3 | 2 |
+| 2 | 2 | 1 |
+| 3 | 1 | 0 |
+
+Burada Duplicate operatörünü kullanmamızın sebebi döngünün
+koşulu kontrol ederken ve print işlemi gerçekleştirilirken
+sayaç değerimizi koruyabilmek.
+
+Sayaç değeri 0 olduğunda döngümüz sonlanıyor. Son olarak
+Drop operatörüyle kalan sayaç değerini temizliyoruz.
+
+## Standard Library
+
+Daha önce C programlama dilinde printf, malloc, strlen gibi
+hazır fonksiyonları kullanıyorduk.
+
+YASL içerisinde de bazı işlemleri gerçekleştirebilmemiz için
+önceden tanımlanmış standart fonksiyonlar bulunuyor.
+
+Kullanım kılavuzunda dört standart fonksiyon tanıtılıyor.
+
+| Function | Description |
+|----------|-------------|
+| `print` | Standart çıktıya veri yazdırır. |
+| `read` | Standart girdiden bir satır okur. |
+| `eval` | String içerisindeki YASL komutlarını çalıştırır. |
+| `exit` | Programın çalışmasını sonlandırır. |
+
+### print
+
+Stack içerisindeki ilk değeri alarak standart çıktıya yazdırır.
+
+```text
+"Hello world\n"
+print
+```
+
+Output:
+
+```text
+Hello world
+```
+
+Print fonksiyonu otomatik olarak yeni satır eklemediği için
+gerektiğinde \n karakterini kendimiz kullanmalıyız.
+
+### read
+
+Standart girdiden bir satır okumamızı sağlar.
+
+```text
+read
+print
+```
+
+Bu fonksiyonu özellikle display_b64 ve yasl_interactive
+alıştırmalarında kullanacağız.
+
+Kullanım kılavuzunda read fonksiyonunun yorumlayıcının kendi
+interactive modunda çalışmadığı belirtiliyor. Bu nedenle read
+kullanan örnekleri script dosyası üzerinden çalıştırmalıyız.
+
+### eval
+
+String olarak verilen bir YASL ifadesini ayrıştırarak
+çalıştırmamızı sağlar.
+
+```text
+"10 20 +"
+eval
+print
+```
+
+Output:
+
+```text
+30
+```
+
+Normal şartlarda bir karakter dizisi olan ifadeyi eval
+fonksiyonu sayesinde çalıştırılabilir bir YASL komutuna
+dönüştürebiliyoruz.
+
+Bu fonksiyon özellikle yasl_interactive alıştırmasında
+oldukça işimize yarayacaktır.
+
+### exit
+
+Stack içerisinden aldığı değeri programın çıkış kodu
+olarak kullanarak programı sonlandırır.
+
+```text
+0 exit
+```
+
+| Exit Code | Description |
+|-----------|-------------|
+| 0 | Başarılı sonlanma |
+| 1 | Genel hata için yaygın olarak kullanılan değer |
+
+Hata yönetimi gerçekleştirdiğimiz durumlarda programımızın
+kontrollü bir şekilde sonlandırılmasını sağlayabiliriz.
+
+## Installation & Setup
+
+Artık YASL programlama dilinin temel çalışma mantığını ve
+komutlarını öğrendiğimize göre geliştirme ortamımızı
+hazırlayabiliriz.
+
+Geliştirme ortamı olarak Linux x86_64 kullanacağım.
+
+Daha önce Static Linking ve Dynamic Linking bölümlerinde
+incelediğimiz yorumlayıcılardan yasl_linux_static dosyasını
+kullanmayı tercih ettim.
+
+### 1. Checking System Architecture
+
+Öncelikle işletim sistemimizin işlemci mimarisini kontrol edelim.
+
+```bash
+uname -m
+```
+
+Expected Output:
+
+```text
+x86_64
+```
+
+### 2. Checking Interpreter
+
+42 tarafından sağlanan yorumlayıcı dosyasını inceleyelim.
+
+```bash
+file yasl_linux_static
+```
+
+Çıktı içerisinde aşağıdaki ifadeleri görmeyi bekliyoruz.
+
+- ELF 64-bit
+- x86-64
+- Statically linked
+
+### 3. Creating Local Binary Directory
+
+42 bilgisayarlarında sudo yetkisine ihtiyaç duymadan
+yorumlayıcımızı kullanabilmek için kullanıcı dizinimiz
+içerisinde bir binary klasörü oluşturalım.
+
+```bash
+mkdir -p "$HOME/.local/bin"
+```
+
+### 4. Installing YASL Interpreter
+
+Yorumlayıcının bulunduğu dizinde aşağıdaki komutu çalıştıralım.
+
+```bash
+install -m 755 yasl_linux_static "$HOME/.local/bin/yasl"
+```
+
+Bu komut yorumlayıcıyı yasl ismiyle ilgili dizine kopyalar
+ve çalıştırma izinlerini tanımlar.
+
+### 5. Configuring PATH
+
+YASL yorumlayıcısını herhangi bir dizinden çalıştırabilmek
+için ilgili klasörü PATH ortam değişkenine eklememiz gerekiyor.
+
+Zsh kullanıyorsak:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Bash kullanıyorsak:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+Kullandığımız Shell'e uygun olan komutu bir kez çalıştırmamız
+yeterlidir.
+
+### 6. Verifying Installation
+
+Kurulumun başarılı olup olmadığını kontrol edelim.
+
+```bash
+command -v yasl
+```
+
+Beklenen dosya yolu:
+
+```text
+$HOME/.local/bin/yasl
+```
+
+Terminal çıktısında $HOME yerine kullanıcı dizinimizin
+gerçek yolu görünecektir.
+
+## Usage & Execution
+
+YASL yorumlayıcısını kullanarak programlarımızı farklı
+şekillerde çalıştırabiliriz.
+
+### 1. Interactive Mode
+
+Terminal üzerinden aşağıdaki komutu kullanarak yorumlayıcıyı
+etkileşimli modda başlatabiliriz.
+
+```bash
+yasl
+```
+
+Ardından YASL komutlarımızı doğrudan terminal üzerinden
+yazabiliriz.
+
+```text
+10 20 + print
+```
+
+Output:
+
+```text
+30
+```
+
+### 2. Script Execution
+
+Hazırladığımız bir YASL scriptini yorumlayıcıya parametre
+olarak verebiliriz.
+
+```bash
+yasl starters/yasl_hw
+```
+
+Bu yöntemde yorumlayıcı belirttiğimiz dosyayı okuyarak
+içerisindeki komutları çalıştırır.
+
+### 3. Shebang (#!)
+
+Proje dokümanındaki örnekleri incelediğimizde scriptlerin
+doğrudan çalıştırıldığını görüyoruz.
+
+```bash
+./yasl_hw
+```
+
+Peki işletim sistemi bu dosyanın hangi yorumlayıcıyla
+çalıştırılacağını nasıl bilecek?
+
+İşte burada Shebang kavramı devreye giriyor.
+
+Dosyamızın ilk satırına aşağıdaki ifadeyi ekleyebiliriz.
+
+```text
+#!/usr/bin/env yasl
+```
+
+| Expression | Description |
+|------------|-------------|
+| `#!` | Shebang başlangıcı |
+| `/usr/bin/env` | PATH üzerinden programı bulur. |
+| `yasl` | Kullanılacak yorumlayıcı |
+
+Bu yöntem sayesinde yorumlayıcının mutlak dosya yolunu
+script içerisine yazmamıza gerek kalmıyor.
+
+### 4. Executable Permissions
+
+Scriptlerimizi doğrudan çalıştırabilmek için çalıştırma
+izinlerinin bulunması gerekiyor.
+
+```bash
+chmod +x starters/yasl_*
+chmod +x main_course/display_b64
+chmod +x dessert/mandel
+```
+
+### 5. Command Line Arguments
+
+YASL bir script çalıştırıldığında komut satırı argümanlarını
+Stack içerisine yerleştirir.
+
+Bu nedenle bazı durumlarda işlemlerimize başlamadan önce
+mevcut argümanları temizlememiz gerekebilir.
+
+Kullanım kılavuzunda bunun için aşağıdaki ifade kullanılıyor.
+
+```text
+#!
+```
+
+Burada daha önce öğrendiğimiz iki farklı yapı birlikte
+kullanılıyor.
+
+- `#` → Repeat Modifier
+- `!` → Drop Operator
+
+Argüman sayısı kadar Drop işlemi gerçekleştirerek başlangıç
+argümanlarını temizleyebiliyoruz.
+
+Argümanları kullanacağımız alıştırmalarda ise doğrudan
+temizlemek yerine ihtiyacımıza göre işlememiz gerekiyor.
+
+### 6. Manual Example
+
+YASL kullanım kılavuzunda verilen örneği Linux çalışma
+ortamımıza uygun bir Shebang ile inceleyelim.
+
+```text
+#!/usr/bin/env yasl
+
+#!  // drop arguments
+
+"YASL\n"
+"my name is "
+"Hello, "
+#
+#print
+```
+
+Output:
+
+```text
+Hello, my name is YASL
+```
+
+Yukarıdaki örneği adım adım inceleyelim.
+
+| Operation | Description |
+|-----------|-------------|
+| `#!/usr/bin/env yasl` | Yorumlayıcıyı belirler. |
+| `#!` | Komut satırı argümanlarını temizler. |
+| `"YASL\n"` | Stack içerisine String ekler. |
+| `"my name is "` | Stack içerisine String ekler. |
+| `"Hello, "` | Stack içerisine String ekler. |
+| `#` | Stack içerisindeki eleman sayısını ekler. |
+| `#print` | Eleman sayısı kadar print işlemi gerçekleştirir. |
+
+Burada dikkat edersek mesajı oluşturan String ifadelerini
+ekrana yazdırmak istediğimiz sıranın tersine ekledik.
+
+Bunun sebebi projenin en başında öğrendiğimiz LIFO
+prensibidir.
+
+### 7. Execution Commands
+
+Proje ana dizininden scriptlerimizi aşağıdaki komutlarla
+çalıştırabileceğiz.
+
+#### Starters
+
+```bash
+./starters/yasl_hw
+./starters/yasl_aff_param Hello World 42
+./starters/yasl_do 21 + 42
+./starters/yasl_repeat 3 Hello
+./starters/yasl_fact 5
+./starters/yasl_split "," "Hello,World,42"
+./starters/yasl_interactive
+```
+
+#### Main Course
+
+```bash
+./main_course/display_b64 < img1.rgb.b64
+```
+
+#### Dessert
+
+```bash
+./dessert/mandel 250 70
+```
+
+Bu komutlar ilgili scriptlerin geliştirilmesi tamamlandığında
+kullanacağımız çalıştırma örnekleridir. Görüntü dosyasının
+yolu bulunduğu dizine göre düzenlenmelidir.
+
+## Development Journey
+
+Buraya kadar proje dokümanını, bizlere sağlanan kaynakları,
+YASL programlama dilinin çalışma mantığını, temel komutlarını
+ve geliştirme ortamının nasıl hazırlanacağını inceledik.
+
+Başlangıçta yalnızca bir Stack veri yapısı üzerinden yola
+çıkmışken artık birden fazla Stack kullanarak nasıl işlem
+gerçekleştirebileceğimizi, fonksiyonlar oluşturabileceğimizi
+ve programın çalışma akışını nasıl kontrol edebileceğimizi
+öğrendik.
+
+Artık teorik olarak öğrendiğimiz bilgileri uygulamaya
+geçirme zamanı geldi.
+
+Bundan sonraki süreçte her alıştırmayı ayrı ayrı ele alarak
+kullandığım algoritmaları, aldığım teknik kararları,
+karşılaştığım problemleri ve geliştirdiğim çözümleri
+bu README üzerinden paylaşmaya devam edeceğim.
+
+İlk durağımız Exercise 00 - yasl_hw.
