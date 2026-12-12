@@ -733,3 +733,89 @@ sebebiyle taşma durumunu da kontrol etmemiz gerekiyor.
 - Recursive Case (Özyinelemeli Durum)
 - Integer Overflow (Tam Sayı Taşması)
 - Input Validation (Girdi Doğrulama)
+
+### Exercise 05 - yasl_split
+
+Sanırım bu alıştırma hepimize oldukça tanıdık gelecek.
+
+Daha önce Libft projesinde yazdığımız ft_split fonksiyonuna
+benzer bir işlemi bu kez YASL kullanarak gerçekleştireceğiz.
+
+Bizden verilen bir karakter dizisini belirli bir ayırıcı
+karaktere göre parçalamamız ve elde ettiğimiz her parçayı
+ayrı bir satırda yazdırmamız isteniyor.
+
+#### Kullanım Şekli
+
+```bash
+./yasl_split <separator> <string>
+```
+
+#### Beklenen Çıktılar
+
+```bash
+$> ./yasl_split a ljksdpoiapoipoialljlaiuoiu
+ljksdpoi
+poipoi
+lljl
+iuoiu
+$>
+```
+
+Bu örnekte ayırıcı karakterimiz 'a'.
+
+Karakter dizisi içerisinde her 'a' karakteriyle karşılaştığımızda
+bir parçanın sonuna ulaşmış oluyoruz.
+
+Bir diğer örneği inceleyelim.
+
+```bash
+$> ./yasl_split " " " Lorem ipsum dolor sit amet, consectetur adipiscing elit. "
+Lorem
+ipsum
+dolor
+sit
+amet,
+consectetur
+adipiscing
+elit.
+$>
+```
+
+Burada ise ayırıcı karakterimiz boşluk.
+
+Dikkat edersek karakter dizisinin başında ve sonunda boşluk
+bulunmasına rağmen çıktımızda fazladan boş satır oluşmuyor.
+
+#### Hata Yönetimi
+
+Ayırıcı olarak verilen parametrenin yalnızca bir karakterden
+oluşması gerekiyor.
+
+| Separator | Durum |
+|-----------|-------|
+| "a" | Geçerli |
+| " " | Geçerli |
+| "," | Geçerli |
+| "ab" | Geçersiz |
+| "" | Geçersiz |
+
+Proje dokümanında ayrıca oldukça ilgi çekici bir ifadeyle
+karşılaşıyoruz.
+
+> If you can find the two ways of solving this exercise,
+> you are reaching yasl mastery.
+
+Yani bu alıştırmayı çözmenin iki farklı yolunu bulabilirsek
+YASL konusunda ustalaşmaya başladığımızı söylüyor.
+
+Bakalım biz de iki farklı çözüm yolu bulabilecek miyiz?
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- String Manipulation (Karakter Dizisi İşlemleri)
+- Character Processing (Karakter İşleme)
+- Delimiter (Ayırıcı)
+- String Traversal (Karakter Dizisi Üzerinde Gezinme)
+- Stack Manipulation (Yığın Üzerinde İşlem Yapma)
+
