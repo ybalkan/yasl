@@ -1065,6 +1065,43 @@ sh-3.2$ ./mandel 250 70
 Bakalım yalnızca matematiksel işlemler gerçekleştirerek terminal
 üzerinde nasıl böyle bir görüntü elde edebileceğiz?
 
+## Table of Contents
+
+- [Project Progress](#project-progress)
+- [Project Structure](#project-structure)
+- [YASL Nedir?](#yasl-nedir)
+- [Öğrenmemiz Gereken Kavramlar](#öğrenmemiz-gereken-kavramlar)
+  - [Stack (Yığın)](#1-stack-yığın-nedir)
+  - [LIFO (Last In, First Out)](#2-lifo-last-in-first-out-nedir)
+  - [Push ve Pop İşlemleri](#3-push-ve-pop-i̇şlemleri)
+  - [Multiple Stacks](#4-multiple-stacks-çoklu-yığınlar)
+  - [Reversed Stacks](#5-reversed-stacks-ters-çevrilmiş-yığınlar)
+  - [Stack-Based Programming Languages](#6-stack-based-programming-languages-yığın-tabanlı-programlama-dilleri)
+- [Chapter I - Forewords](#chapter-i---forewords-önsöz)
+  - [HP 48GX Nedir?](#hp-48gx-nedir)
+- [Chapter II - Appetizers](#chapter-ii---appetizers-başlangıçlar)
+  - [Projenin Amacı](#1-projenin-amacı)
+  - [Verileri Saklama ve İşleme Mantığı](#2-verileri-saklama-ve-i̇şleme-mantığı)
+  - [Projenin Aşamaları](#3-projenin-aşamaları)
+- [Chapter III - Starters](#chapter-iii---starters-başlangıçlar)
+  - [Genel Kurallar](#genel-kurallar)
+  - [Exercise 00 - yasl_hw](#exercise-00---yasl_hw)
+  - [Exercise 01 - yasl_aff_param](#exercise-01---yasl_aff_param)
+  - [Exercise 02 - yasl_do](#exercise-02---yasl_do)
+  - [Exercise 03 - yasl_repeat](#exercise-03---yasl_repeat)
+  - [Exercise 04 - yasl_fact](#exercise-04---yasl_fact)
+  - [Exercise 05 - yasl_split](#exercise-05---yasl_split)
+  - [Exercise 06 - yasl_interactive](#exercise-06---yasl_interactive)
+- [Chapter IV - Main Course](#chapter-iv---main-course-ana-yemek)
+  - [display_b64](#display_b64)
+  - [Proje Gereksinimleri](#proje-gereksinimleri)
+  - [Beklenen Çıktılar](#beklenen-çıktılar-3)
+- [Chapter V - Dessert](#chapter-v---dessert-bonuslar)
+  - [mandel](#mandel)
+  - [Proje Gereksinimleri](#proje-gereksinimleri-1)
+  - [Ek Puan Kazandıran Özellikler](#ek-puan-kazandıran-özellikler)
+  - [Beklenen Çıktı](#beklenen-çıktı-4)
+
 ## Project Progress
 
 Proje boyunca tamamladığım aşamaları ve üzerinde çalıştığım
