@@ -1064,3 +1064,49 @@ sh-3.2$ ./mandel 250 70
 
 Bakalım yalnızca matematiksel işlemler gerçekleştirerek terminal
 üzerinde nasıl böyle bir görüntü elde edebileceğiz?
+
+## Project Progress
+
+Proje boyunca tamamladığım aşamaları ve üzerinde çalıştığım
+görevleri bu bölümden takip edebilirsiniz.
+
+### Research & Documentation
+
+- [x] Proje dokümanının incelenmesi
+- [x] Temel Stack kavramlarının araştırılması
+- [x] Proje gereksinimlerinin belirlenmesi
+- [ ] YASL kılavuzunun incelenmesi
+- [ ] YASL çalışma ortamının hazırlanması
+
+### Starters
+
+- [ ] Exercise 00 - yasl_hw
+- [ ] Exercise 01 - yasl_aff_param
+- [ ] Exercise 02 - yasl_do
+- [ ] Exercise 03 - yasl_repeat
+- [ ] Exercise 04 - yasl_fact
+- [ ] Exercise 05 - yasl_split
+- [ ] Exercise 06 - yasl_interactive
+
+### Main Course
+
+- [ ] Base64 Decoding
+- [ ] RGB Data Processing
+- [ ] ANSI 256 Color Conversion
+- [ ] Terminal Rendering
+- [ ] display_b64
+
+### Dessert (Bonus)
+
+- [ ] Mandelbrot Set
+- [ ] Custom Image Dimensions
+- [ ] Fractal Coloring
+
+### Testing & Evaluation
+
+- [ ] Functional Tests
+- [ ] Error Handling Tests
+- [ ] Edge Case Tests
+- [ ] Final Documentation
+- [ ] Project Evaluation
+
