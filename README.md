@@ -954,3 +954,51 @@ varken bu görüntüleri nasıl elde edeceğiz?
 Bunu anlayabilmek için öncelikle karşımıza çıkan yeni kavramları
 incelememiz gerekiyor.
 
+### Öğrenmemiz Gereken Kavramlar
+
+Projenin başlangıcında YASL'ın çalışma mantığını anlayabilmek
+için Stack veri yapısını ve ilgili kavramları incelemiştik.
+
+Şimdi ise bir görüntünün bilgisayar ortamında nasıl temsil
+edildiğini, nasıl kodlandığını ve terminal üzerinde nasıl
+görüntülenebileceğini anlamamız gerekiyor.
+
+Bu nedenle uygulama aşamasına geçmeden önce aşağıdaki
+kavramları sırasıyla inceleyeceğim.
+
+#### 1. Veri Temelleri
+
+- Binary Data (İkili Veri)
+- Bit ve Byte
+- ASCII
+- Encoding ve Decoding
+
+#### 2. Base64
+
+- Base64 Encoding
+- Base64 Character Set
+- Base64 Padding
+- Base64 Decoding
+
+#### 3. Dijital Görüntü Temelleri
+
+- Pixel (Piksel)
+- Resolution (Çözünürlük)
+- RGB Color Model
+- Color Depth (Renk Derinliği)
+- 24-bit RGB
+- Raw RGB Data
+- Image Dimensions (Görüntü Boyutları)
+
+#### 4. Terminal Üzerinde Görüntüleme
+
+- Standard Input (stdin)
+- Pipe (|)
+- ANSI Escape Sequences
+- ANSI 256 Color Palette
+- RGB to ANSI 256 Conversion
+- Terminal Rendering
+
+Bu kavramları öğrendikten sonra Base64 formatında aldığımız
+bir verinin terminal üzerinde nasıl bir görüntüye dönüştüğünü
+adım adım inceleyebileceğiz.
