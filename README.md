@@ -37,3 +37,33 @@ kavramların ne olduğunu ve nasıl çalıştığını öğrenmemiz gerekiyor.
 
 Bu kavramları sırasıyla inceleyerek YASL'ın çalışma mantığını
 anlamak için gerekli temeli oluşturalım.
+
+### 1. Stack (Yığın) Nedir?
+
+Daha önce Push_swap projesinde de karşılaştığımız Stack, verilerin
+üst üste yerleştirildiği ve ekleme, çıkarma işlemlerinin aynı uçtan
+gerçekleştirildiği doğrusal bir veri yapısıdır (Linear Data Structure).
+
+Stack mantığını daha iyi anlamak için üst üste dizilmiş tabakları
+düşünebiliriz. Yeni bir tabak eklemek istediğimizde en üste koyarız,
+bir tabak almak istediğimizde ise en üsttekini alırız.
+
+Örneğin sırasıyla 10, 20 ve 30 değerlerini bir Stack içerisine
+eklediğimizi düşünelim.
+
+```text
+       ┌──────┐
+Top -> │  30  │
+       ├──────┤
+       │  20  │
+       ├──────┤
+       │  10  │ <- Bottom
+       └──────┘
+```
+
+- **Top:** Yığının en üstündeki elemanı ifade eder.
+- **Bottom:** Yığının en altındaki elemanı ifade eder.
+
+Bu yapıda bir elemana erişmek için öncelikle onun üzerinde bulunan
+elemanları çıkarmamız gerekir. Örneğin 10 değerini çıkarmak için
+sırasıyla 30 ve 20 değerlerini çıkarmalıyız.
