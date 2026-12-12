@@ -1886,4 +1886,183 @@ anında dinamik olarak belirleyebiliyoruz.
 - Bir Subset veya Function için belirtilen Stack Selector,
   içerisindeki tüm işlemleri etkiler.
 
-  
+## Operation Modifiers (İşlem Değiştiricileri)
+
+Bir önceki bölümde Stack Selector kullanarak işlemlerimizi
+hangi Stack üzerinde gerçekleştireceğimizi öğrenmiştik.
+
+Peki bir işlemin gerçekleştirilme şeklini değiştirmek
+istersek ne yapacağız?
+
+YASL bunun için Operation Modifiers adı verilen iki farklı
+değiştirici sunuyor.
+
+| Modifier | Description |
+|----------|-------------|
+| `#` | Bir işlemi belirtilen sayıda tekrarlar. |
+| `%` | İşlem sırasında kullanılan parametreleri korur. |
+
+### Syntax
+
+Operation Modifier ifadeleri gerçekleştirilecek işlemin
+hemen önüne eklenir.
+
+```text
+<modifier><operation>
+```
+
+### 1. Repeat Modifier (#)
+
+Bir işlemi birden fazla kez gerçekleştirmek istediğimizde
+# değiştiricisini kullanabiliyoruz.
+
+Bu değiştirici giriş Stack'inden bir değer çıkarır ve ardından
+gelen işlemi aldığı değer kadar tekrarlar.
+
+Tekrar sayısının pozitif bir tam sayı olması gerekiyor.
+
+Öncelikle aşağıdaki örneği inceleyelim.
+
+```text
+"A"
+"B"
+"C"
+print
+print
+print
+```
+
+Output:
+
+```text
+CBA
+```
+
+Aynı işlemi # değiştiricisini kullanarak gerçekleştirelim.
+
+```text
+"A"
+"B"
+"C"
+3
+#print
+```
+
+Output:
+
+```text
+CBA
+```
+
+Her iki durumda da aynı çıktıyı elde ettik.
+
+Burada dikkat etmemiz gereken nokta #print komutunun aynı
+değeri üç kez yazdırmamasıdır. Bunun yerine print işlemini
+üç kez gerçekleştiriyor.
+
+Bir diğer örneği toplama işlemi üzerinden inceleyelim.
+
+```text
+10
+20
+30
+2
+#+
+print
+```
+
+| Operation | Stack |
+|-----------|-------|
+| Initial State | 10, 20, 30, 2 |
+| Pop Repeat Count | 10, 20, 30 |
+| First Addition | 10, 50 |
+| Second Addition | 60 |
+
+Output:
+
+```text
+60
+```
+
+### 2. Keep Modifier (%)
+
+Normal şartlarda YASL bir işlem gerçekleştirirken ihtiyaç
+duyduğu parametreleri Stack içerisinden çıkarır.
+
+Peki işlem sonucunu elde ederken kullandığımız parametreleri
+de saklamak istersek ne yapacağız?
+
+İşte burada % değiştiricisi devreye giriyor.
+
+Öncelikle normal bir toplama işlemi gerçekleştirelim.
+
+```text
+10
+20
++
+```
+
+| Operation | Stack |
+|-----------|-------|
+| 10 | 10 |
+| 20 | 10, 20 |
+| + | 30 |
+
+İşlem sonucunda yalnızca 30 değerimiz kaldı.
+
+Şimdi aynı işlemi % değiştiricisiyle gerçekleştirelim.
+
+```text
+10
+20
+%+
+```
+
+| Operation | Stack |
+|-----------|-------|
+| 10 | 10 |
+| 20 | 10, 20 |
+| %+ | 10, 20, 30 |
+
+Gördüğümüz üzere hem işlem sonucumuzu elde ettik hem de
+işlem sırasında kullandığımız değerleri korumuş olduk.
+
+Bunu doğrulamak için öğrendiğimiz iki farklı Operation
+Modifier ifadesini aynı örnek içerisinde kullanalım.
+
+```text
+10
+20
+%+
+3
+#print
+```
+
+Output:
+
+```text
+302010
+```
+
+Stack içerisinde bulunan 30, 20 ve 10 değerlerini sırasıyla
+yazdırdık.
+
+### Operation Modifiers Comparison
+
+| Operation | Description |
+|-----------|-------------|
+| `+` | İki değeri toplar. |
+| `%+` | İki değeri koruyarak toplar. |
+| `#+` | Toplama işlemini belirtilen sayıda tekrarlar. |
+| `print` | Bir değeri yazdırır ve Stack'ten çıkarır. |
+| `%print` | Bir değeri Stack'ten çıkarmadan yazdırır. |
+| `#print` | Yazdırma işlemini belirtilen sayıda tekrarlar. |
+
+### Additional Rules
+
+- Modifier ifadeleri operatörün önüne eklenir.
+- # değiştiricisi pozitif bir tam sayı bekler.
+- # değiştiricisi tekrar sayısını Stack içerisinden çıkarır.
+- % değiştiricisi işlemin kullandığı parametreleri korur.
+- % değiştiricisi, # ve dinamik Stack Selector ifadelerinin
+  Stack içerisinden aldığı değerleri korumaz.
