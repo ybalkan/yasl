@@ -486,3 +486,45 @@ başlangıç olabileceği belirtiliyor.
 - String (Karakter Dizisi)
 - Standard Output (Standart Çıktı)
 - Print (Ekrana Yazdırma)
+
+### Exercise 01 - yasl_aff_param
+
+Bu alıştırmada daha önce C Piscine sürecinde karşılaştığımız
+ft_aff_params alıştırmasına oldukça benzer bir görevimiz var.
+
+Bizden komut satırından aldığımız parametreleri, verilen sırayı
+koruyarak her biri ayrı bir satırda olacak şekilde yazdırmamız
+isteniyor.
+
+#### Beklenen Çıktı
+
+```bash
+$> ./yasl_aff_param Hello World 42 "Be Cool"
+Hello
+World
+42
+Be Cool
+$>
+```
+
+Dikkat edersek "Be Cool" ifadesi içerisinde boşluk bulunmasına
+rağmen çift tırnak içerisinde verildiği için tek bir parametre
+olarak değerlendiriliyor.
+
+Peki herhangi bir parametre göndermezsek ne olacak?
+
+```bash
+$> ./yasl_aff_param
+$>
+```
+
+Bu durumda programımız herhangi bir çıktı üretmeden sonlanmalı.
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- Command Line Arguments (Komut Satırı Argümanları)
+- Argument Count (Argüman Sayısı)
+- Argument Order (Argüman Sıralaması)
+- Loops (Döngüler)
+- Stack Manipulation (Yığın Üzerinde İşlem Yapma)
+
