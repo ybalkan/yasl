@@ -322,3 +322,29 @@ altında incelediğimiz çalışma mantığının gerçek hayattaki bir
 
 Sanırım proje dokümanının önsözünde neden özellikle bu hesap
 makinesinden bahsedildiğini artık daha iyi anlayabiliyoruz.
+
+## Chapter II - Appetizers (Başlangıçlar)
+
+### 1. Projenin Amacı
+
+Şimdiye kadar YASL'ın ne olduğunu ve çalışma mantığını anlayabilmek
+için gerekli olan temel kavramları inceledik.
+
+Peki 42 bu projeyle bize ne kazandırmayı hedefliyor?
+
+Proje dokümanında dört temel amaçtan bahsediliyor.
+
+- Bu Rush projesinden sonra belki de bir daha karşılaşmayacağımız,
+  alışılmışın dışında bir programlama dili kullanmak.
+- Eğlenceli bir problemi çözmek.
+- Adaptasyon yeteneğimize olan güvenimizi artırmak.
+- Şimdiye kadar alıştığımız programlama biçimlerinden farklı bir
+  şekilde düşünmek ve kod yazmak.
+
+Benim burada en çok dikkatimi çeken nokta adaptasyon yeteneği oldu.
+
+Şimdiye kadar farklı programlama dilleri öğrenirken belirli
+alışkanlıklar edindik. Peki bu alışkanlıklarımızın dışına çıkmamız
+gerektiğinde bir problemi ne kadar başarılı çözebiliriz?
+
+Sanırım bu Rush projesi boyunca bunun cevabını birlikte göreceğiz.
