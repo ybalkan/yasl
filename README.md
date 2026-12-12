@@ -819,3 +819,66 @@ Bakalım biz de iki farklı çözüm yolu bulabilecek miyiz?
 - String Traversal (Karakter Dizisi Üzerinde Gezinme)
 - Stack Manipulation (Yığın Üzerinde İşlem Yapma)
 
+### Exercise 06 - yasl_interactive
+
+Başlangıç alıştırmalarımızın sonuna geldik.
+
+Bu alıştırmada bizden standart girdiden (stdin) aldığımız YASL
+komutlarını çalıştırabilen etkileşimli bir script oluşturmamız
+isteniyor.
+
+İşin ilginç tarafı ise YASL yorumlayıcısının bu özelliği zaten
+sağlıyor olması. Ancak bu kez bu davranışı kendi yazacağımız
+script ile gerçekleştirmemiz gerekiyor.
+
+#### Beklenen Çıktı
+
+```text
+$> ./yasl_interactive
+42
+21
++ "\n" +
+print
+63
+^D
+$>
+```
+
+Yukarıdaki örneği adım adım inceleyelim.
+
+| Girdi | Gerçekleştirilen İşlem |
+|-------|------------------------|
+| `42` | Stack içerisine 42 eklenir. |
+| `21` | Stack içerisine 21 eklenir. |
+| `+` | İki değer toplanır. |
+| `"\n"` | Yeni satır karakteri içeren string eklenir. |
+| `+` | Sonuç ile yeni satır birleştirilir. |
+| `print` | Sonuç ekrana yazdırılır. |
+| `^D` | Standart girdinin sonuna ulaşılır. |
+
+Burada dikkat etmemiz gereken önemli bir nokta bulunuyor.
+
+Kullanıcıdan aldığımız her yeni komut sonrasında önceki
+komutların oluşturduğu Stack durumunu korumamız gerekiyor.
+
+Bu çalışma mantığı bizi REPL kavramına götürüyor.
+
+#### REPL Nedir?
+
+REPL (Read-Eval-Print Loop), kullanıcıdan komut alarak
+bu komutları değerlendiren ve sonuçlarını kullanıcıya
+sunabilen etkileşimli bir çalışma modelidir.
+
+- **Read:** Kullanıcıdan komut al.
+- **Eval:** Alınan komutu değerlendir ve çalıştır.
+- **Print:** Üretilen çıktıyı kullanıcıya göster.
+- **Loop:** Yeni bir komut almak için tekrar başa dön.
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- Standard Input (Standart Girdi)
+- Standard Output (Standart Çıktı)
+- EOF (End of File)
+- Interactive Programming (Etkileşimli Programlama)
+- Dynamic Code Execution (Dinamik Kod Çalıştırma)
+- REPL (Read-Eval-Print Loop)
