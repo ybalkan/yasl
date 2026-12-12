@@ -1109,38 +1109,38 @@ görevleri bu bölümden takip edebilirsiniz.
 
 ### Research & Documentation
 
-- [x] Proje dokümanının incelenmesi
-- [x] Temel Stack kavramlarının araştırılması
-- [x] Proje gereksinimlerinin belirlenmesi
-- [x] Proje mimarisinin belirlenmesi
-- [ ] YASL kılavuzunun incelenmesi
-- [ ] YASL çalışma ortamının hazırlanması
+-  Proje dokümanının incelenmesi
+-  Temel Stack kavramlarının araştırılması
+-  Proje gereksinimlerinin belirlenmesi
+-  Proje mimarisinin belirlenmesi
+-  YASL kılavuzunun incelenmesi
+-  YASL çalışma ortamının hazırlanması
 
 ### Chapter III - Starters
 
-- [ ] Exercise 00 - `yasl_hw`
-- [ ] Exercise 01 - `yasl_aff_param`
-- [ ] Exercise 02 - `yasl_do`
-- [ ] Exercise 03 - `yasl_repeat`
-- [ ] Exercise 04 - `yasl_fact`
-- [ ] Exercise 05 - `yasl_split`
-- [ ] Exercise 06 - `yasl_interactive`
+-  Exercise 00 - `yasl_hw`
+-  Exercise 01 - `yasl_aff_param`
+-  Exercise 02 - `yasl_do`
+-  Exercise 03 - `yasl_repeat`
+-  Exercise 04 - `yasl_fact`
+-  Exercise 05 - `yasl_split`
+-  Exercise 06 - `yasl_interactive`
 
 ### Chapter IV - Main Course
 
-- [ ] `display_b64`
-  - [ ] Base64 Decoding
-  - [ ] RGB Data Processing
-  - [ ] Image Dimension Calculation
-  - [ ] ANSI 256 Color Conversion
-  - [ ] Terminal Rendering
+-  `display_b64`
+  -  Base64 Decoding
+  -  RGB Data Processing
+  -  Image Dimension Calculation
+  -  ANSI 256 Color Conversion
+  -  Terminal Rendering
 
 ### Chapter V - Dessert (Bonus)
 
-- [ ] `mandel`
-  - [ ] Mandelbrot Set
-  - [ ] Custom Image Dimensions
-  - [ ] Fractal Coloring
+-  `mandel`
+  -  Mandelbrot Set
+  -  Custom Image Dimensions
+  -  Fractal Coloring
 
 ## Project Structure
 
@@ -1224,3 +1224,89 @@ Toplamda 11 farklı dosyamız bulunuyor.
 Bu dosyaları kullanım amaçlarına göre gruplandırdığımıza göre
 artık her birinin ne işe yaradığını ve projemizde nasıl
 kullanacağımızı daha detaylı inceleyebiliriz.
+
+## YASL Interpreter (Yorumlayıcı)
+
+42 tarafından bizlere üç farklı YASL yorumlayıcısı sağlandığını
+gördük. Peki Interpreter nedir ve neden bir yorumlayıcıya
+ihtiyaç duyuyoruz?
+
+Daha önce C programlama diliyle geliştirdiğimiz projeleri
+hatırlayalım.
+
+Yazdığımız bir C programını çalıştırabilmek için öncelikle
+kaynak kodumuzu derlememiz gerekiyordu.
+
+```bash
+cc -Wall -Wextra -Werror main.c -o program
+```
+
+Ardından oluşturduğumuz çalıştırılabilir dosyayı kullanarak
+programımızı çalıştırıyorduk.
+
+```bash
+./program
+```
+
+Bu işlemi gerçekleştirmek için Compiler (Derleyici) adı
+verilen bir araç kullanıyorduk.
+
+Peki YASL'da bu süreç nasıl gerçekleşiyor?
+
+### Interpreter Nedir?
+
+Interpreter, bir programlama dilinde yazılmış komutları okuyarak
+bu komutların gerçekleştirilmesini sağlayan bir programdır.
+
+YASL ise yorumlanan (Interpreted) bir programlama dilidir.
+
+Aslında bu çalışma mantığına Python programlama dilinden
+oldukça aşinayız.
+
+Örneğin bir Python dosyasını çalıştırmak istediğimizde
+aşağıdaki komutu kullanıyoruz.
+
+```bash
+python3 program.py
+```
+
+Burada python3 bizim yorumlayıcımız, program.py ise
+çalıştırmak istediğimiz kaynak kodumuzdur.
+
+YASL'da da benzer bir çalışma mantığı bulunuyor.
+
+```bash
+yasl yasl_hw
+```
+
+- `yasl` → YASL yorumlayıcısı
+- `yasl_hw` → Çalıştırılacak YASL scripti
+
+### Compiler vs Interpreter
+
+| Özellik | Compiler | Interpreter |
+|---------|----------|-------------|
+| Türkçe | Derleyici | Yorumlayıcı |
+| Örnek | GCC, Clang | Python, YASL |
+| Çalışma Şekli | Kaynak kodu derler | Komutları yorumlayarak çalıştırır |
+
+Bu projede kullanacağımız YASL yorumlayıcısı 42 tarafından
+hazır olarak bizlere sağlanmış durumda.
+
+### YASL Interpreters
+
+| File | Operating System | Architecture | Linking |
+|------|------------------|--------------|---------|
+| `yasl_linux_x64` | Linux | x86_64 | Dynamic |
+| `yasl_linux_static` | Linux | x86_64 | Static |
+| `yasl_macos_x86_64` | macOS | x86_64 | Dynamic |
+
+İşletim sistemimize ve işlemci mimarimize uygun olan
+yorumlayıcıyı seçerek geliştirme sürecine başlayabiliriz.
+
+Ancak burada dikkatimi çeken bir durum var.
+
+macOS için tek bir yorumlayıcı sağlanmışken Linux için
+iki farklı yorumlayıcı sağlanmış.
+
+Peki Static ve Dynamic arasındaki fark nedir?
