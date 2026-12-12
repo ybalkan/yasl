@@ -136,3 +136,47 @@ Aslında daha önce Push_swap projesinde bu işlemleri kullanmıştık.
 
 Yani bir Stack'ten başka bir Stack'e eleman aktarırken hem Pop
 hem de Push işlemini gerçekleştirmiş oluyoruz.
+
+### 4. Multiple Stacks (Çoklu Yığınlar)
+
+Şimdiye kadar Stack veri yapısını tek bir yığın üzerinden inceledik.
+Peki birden fazla Stack kullanırsak ne olur?
+
+Multiple Stacks, birden fazla Stack veri yapısının aynı sistem
+içerisinde kullanılmasıdır.
+
+Her Stack kendi içerisinde bağımsız bir yapıya sahiptir.
+
+- Kendi elemanlarını tutar.
+- Kendi Top ve Bottom noktalarına sahiptir.
+- Üzerinde bağımsız olarak Push ve Pop işlemleri gerçekleştirilebilir.
+
+Aslında bu yapıya Push_swap projesinden oldukça aşinayız.
+Hatırlarsak Stack A ve Stack B olmak üzere iki farklı yığın
+kullanıyorduk.
+
+Bunu küçük bir örnek üzerinden inceleyelim.
+
+| İşlem | Stack A (Bottom → Top) | Stack B (Bottom → Top) |
+|-------|------------------------|------------------------|
+| Başlangıç | 10, 20, 30 | Boş |
+| pb | 10, 20 | 30 |
+| pb | 10 | 30, 20 |
+| pb | Boş | 30, 20, 10 |
+
+Burada Stack A içerisindeki tüm elemanları sırasıyla Stack B'ye
+aktardık. Her aktarımda Stack A üzerinde Pop, Stack B üzerinde
+ise Push işlemi gerçekleştirdik.
+
+Dikkat edersek aktarım sonucunda elemanların sıralaması da
+tersine dönmüş oldu.
+
+- **Aktarım öncesi Stack A:** 10 → 20 → 30
+- **Aktarım sonrası Stack B:** 30 → 20 → 10
+
+Birden fazla Stack kullanmak, verileri farklı yığınlarda tutmamıza,
+birbirinden bağımsız olarak işlememize ve yığınlar arasında veri
+aktarımı gerçekleştirmemize olanak sağlar.
+
+YASL da çalışma mantığında birden fazla Stack kullanan bir
+programlama dilidir.
