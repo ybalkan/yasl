@@ -425,3 +425,38 @@ detaylı olarak inceleyeceğim.
 Son olarak projenin sonunda bizi ek bir görev bekliyor.
 
 Bakalım ana yemeği bitirdikten sonra tatlıya yerimiz kalacak mı?
+
+## Chapter III - Starters (Başlangıçlar)
+
+Artık teorik olarak öğrendiğimiz bilgileri uygulamaya geçirme
+vakti geldi.
+
+Projemizin bu bölümünde YASL programlama diline alışabilmemiz
+için toplam 7 farklı alıştırma bulunuyor.
+
+Ancak alıştırmalara başlamadan önce dikkat etmemiz gereken
+bazı kurallar var.
+
+### Genel Kurallar
+
+- Olası hata durumlarını önceden kontrol etmeliyiz.
+- Hata yönetimini YASL yorumlayıcısına bırakmamalıyız.
+- Script isimlerini proje dokümanında belirtilen şekilde kullanmalıyız.
+- Alıştırmalara özgü istisnaları dikkate almalıyız.
+
+YASL yorumlayıcısı bir hatayla karşılaştığında programın
+çalışmasını doğrudan durduruyor. Bu nedenle hata yönetimini
+kendimiz gerçekleştirmemiz gerekiyor.
+
+### Alıştırmalar
+
+| Exercise | Script | Amaç |
+|----------|--------|------|
+| 00 | yasl_hw | Ekrana mesaj yazdırma |
+| 01 | yasl_aff_param | Komut satırı parametrelerini işleme |
+| 02 | yasl_do | Aritmetik ve karşılaştırma işlemleri |
+| 03 | yasl_repeat | Tekrarlama işlemleri |
+| 04 | yasl_fact | Faktöriyel hesaplama |
+| 05 | yasl_split | String parçalama |
+| 06 | yasl_interactive | Etkileşimli komut çalıştırma |
+
