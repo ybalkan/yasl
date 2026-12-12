@@ -210,3 +210,72 @@ birlikte verilen man (manual) kılavuzunda açıklandığı belirtiliyor.
 
 Bu nedenle YASL'a özgü çalışma mantığını ilerleyen bölümlerde
 ilgili kılavuzu inceleyerek ele alacağım.
+
+### 6. Stack-Based Programming Languages (Yığın Tabanlı Programlama Dilleri)
+
+Şimdiye kadar Stack veri yapısının ne olduğunu ve nasıl çalıştığını
+inceledik. Peki bir programlama dili nasıl Stack üzerinden çalışabilir?
+
+Stack-Based Programming Languages, işlemlerin gerçekleştirilmesinde
+temel olarak Stack veri yapısını kullanan programlama dilleridir.
+
+Bunu daha iyi anlayabilmek için Python üzerinden basit bir örnek
+inceleyelim.
+
+```python
+result = 5 + 3
+```
+
+Yığın tabanlı bir programlama dilinde aynı işlemi aşağıdaki gibi
+ifade edebiliriz.
+
+```text
+5 3 +   (cpp09'dan ex01 -> hatırlayabiliriz)
+```
+
+İlk bakışta biraz garip görünebilir. Ancak daha önce öğrendiğimiz
+Push ve Pop işlemlerini kullanarak adım adım ilerleyelim.
+
+1. `5` değeri Stack içerisine eklenir (Push).
+2. `3` değeri Stack içerisine eklenir (Push).
+3. `+` operatörü Stack içerisinden iki eleman çıkarır (Pop).
+4. Çıkarılan iki eleman toplanır.
+5. Elde edilen sonuç Stack içerisine geri eklenir (Push).
+
+| Komut | Stack (Bottom → Top) |
+|-------|----------------------|
+| 5 | 5 |
+| 3 | 5, 3 |
+| + | 8 |
+
+Şimdi biraz daha karmaşık bir matematiksel ifade ele alalım.
+
+```text
+(5 + 3) * 2
+```
+
+Aynı ifadeyi operatörleri sayılardan sonra yazarak gösterelim.
+
+```text
+5 3 + 2 *
+```
+
+| Komut | Gerçekleştirilen İşlem | Stack (Bottom → Top) |
+|-------|------------------------|----------------------|
+| 5 | Push(5) | 5 |
+| 3 | Push(3) | 5, 3 |
+| + | 5 + 3 | 8 |
+| 2 | Push(2) | 8, 2 |
+| * | 8 * 2 | 16 |
+
+Dikkat edersek herhangi bir değişken tanımlamadan ve parantez
+kullanmadan işlemi gerçekleştirebildik. Ara sonuçlarımızı ise
+Stack içerisinde sakladık.
+
+Operatörlerin işleme girecek değerlerden sonra yazıldığı bu
+gösterime Reverse Polish Notation (RPN) veya Postfix Notation
+adı veriliyor.
+
+Buradaki örnekleri yığın tabanlı programlama dillerinin genel
+çalışma mantığını anlayabilmek için kullandım. YASL'ın kendine
+özgü komutlarını ve söz dizimini ilerleyen bölümlerde inceleyeceğiz.
