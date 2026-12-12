@@ -460,3 +460,29 @@ kendimiz gerçekleştirmemiz gerekiyor.
 | 05 | yasl_split | String parçalama |
 | 06 | yasl_interactive | Etkileşimli komut çalıştırma |
 
+### Exercise 00 - yasl_hw
+
+Her programlama dilini öğrenmeye başlarken olduğu gibi YASL'a da
+klasik bir Hello World uygulamasıyla başlıyoruz.
+
+Bu alıştırmada bizden terminal ekranına `Hello world` mesajını
+yazdırmamız isteniyor.
+
+#### Beklenen Çıktı
+
+```bash
+$> ./yasl_hw
+Hello world
+$>
+```
+
+Proje dokümanında man sayfasında bulunan örneğin iyi bir
+başlangıç olabileceği belirtiliyor.
+
+#### Öğrenmemiz Gereken Kavramlar
+
+- YASL Syntax (Söz Dizimi)
+- Script Execution (Betik Çalıştırma)
+- String (Karakter Dizisi)
+- Standard Output (Standart Çıktı)
+- Print (Ekrana Yazdırma)
