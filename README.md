@@ -1422,3 +1422,104 @@ Harici kütüphane bağımlılıklarını azaltmak ve farklı Linux
 bilgisayarlarında karşılaşabileceğim kütüphane uyumluluk
 problemlerini en aza indirmek amacıyla `yasl_linux_static`
 dosyasını kullanmaya karar verdim.
+
+## YASL Manual (Kullanım Kılavuzu)
+
+Proje dokümanını incelerken YASL'ın çalışma mantığıyla ilgili
+detayların yorumlayıcıyla birlikte verilen man sayfasında
+bulunduğundan bahsetmiştik.
+
+42 tarafından bizlere sağlanan dosyaları incelediğimizde
+`yasl.0` isimli bir dosyayla karşılaştık.
+
+İşte aradığımız kullanım kılavuzu tam olarak bu dosya.
+
+Peki man nedir ve neden bu dosyanın uzantısı .0?
+
+### Man (Manual) Nedir?
+
+Man, Unix ve Linux tabanlı işletim sistemlerinde komutlar,
+programlar, sistem çağrıları ve kütüphane fonksiyonları
+hakkında bilgi edinmemizi sağlayan dokümantasyon sistemidir.
+
+Aslında bu sisteme daha önce gerçekleştirdiğimiz C projelerinden
+oldukça aşinayız.
+
+Örneğin malloc fonksiyonunun nasıl çalıştığını öğrenmek
+istediğimizde aşağıdaki komutu kullanabiliyorduk.
+
+```bash
+man 3 malloc
+```
+
+Buradaki 3 sayısının ne anlama geldiğini hiç merak ettiniz mi?
+
+### Manual Sections
+
+Man sayfaları kullanım amaçlarına göre farklı kategorilere
+ayrılmaktadır.
+
+| Section | Description |
+|---------|-------------|
+| 1 | User Commands |
+| 2 | System Calls |
+| 3 | Library Functions |
+| 4 | Special Files |
+| 5 | File Formats |
+| 6 | Games |
+| 7 | Miscellaneous |
+| 8 | System Administration |
+
+### .0 Dosya Uzantısı Nedir?
+
+Elimizde bulunan yasl.0 dosyası önceden biçimlendirilmiş
+bir manual dosyasıdır.
+
+Dosyanın ilk satırını incelediğimizde aşağıdaki ifadeyle
+karşılaşıyoruz.
+
+```text
+yasl(1)          BSD General Commands Manual          yasl(1)
+```
+
+Buradaki (1) ifadesinden YASL'ın User Commands kategorisinde
+yer aldığını anlayabiliyoruz.
+
+### Manual Nasıl Okunur?
+
+Terminal üzerinden aşağıdaki komutu kullanarak YASL kullanım
+kılavuzunu inceleyebiliriz.
+
+```bash
+less yasl.0
+```
+
+### YASL Manual Contents
+
+Kılavuzun içeriğini incelediğimde toplam 14 farklı başlıkla
+karşılaştım.
+
+| Section | Description |
+|---------|-------------|
+| NAME | Dilin adı ve kısa tanımı |
+| SYNOPSIS | Kullanım şekli |
+| DESCRIPTION | Genel açıklama |
+| LANGUAGE STRUCTURE | Dilin yapısı |
+| Multiple Reversed Stack CONCEPT | Çoklu ters yığın çalışma mantığı |
+| STACK SELECTOR | Yığın seçimi |
+| OPERATION MODIFIERS | İşlem değiştiricileri |
+| PUSH OPERATION | Yığına veri ekleme |
+| OPERATORS | Operatörler |
+| SUBSET AND FUNCTION | Komut grupları ve fonksiyonlar |
+| CONTROL STRUCTURE | Kontrol yapıları |
+| STANDARD LIBRARY | Standart kütüphane |
+| EXAMPLE | Örnek uygulama |
+| HISTORY | Dilin tarihçesi |
+
+Artık YASL programlama dilini öğrenmek için gerekli olan
+temel kaynağa sahibiz.
+
+Bu kılavuzu adım adım inceleyerek YASL'ın kendine özgü
+çalışma mantığını, komutlarını ve söz dizimini öğrenmeye
+başlayabiliriz.
+
