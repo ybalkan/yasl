@@ -180,3 +180,33 @@ aktarımı gerçekleştirmemize olanak sağlar.
 
 YASL da çalışma mantığında birden fazla Stack kullanan bir
 programlama dilidir.
+
+### 5. Reversed Stacks (Ters Çevrilmiş Yığınlar)
+
+Bir önceki bölümde Stack A içerisindeki elemanları Stack B'ye
+aktarırken elemanların sıralamasının tersine döndüğünü görmüştük.
+
+Peki bir Stack'in ters çevrilmesi ne anlama geliyor?
+
+Bir Stack'in içerisindeki elemanların sıralamasını tersine
+çevirdiğimizde Top noktasında bulunan eleman Bottom noktasına,
+Bottom noktasında bulunan eleman ise Top noktasına geçer.
+
+| Konum | Normal Stack | Ters Çevrilmiş Stack |
+|-------|--------------|----------------------|
+| Top | 30 | 10 |
+| | 20 | 20 |
+| Bottom | 10 | 30 |
+
+Burada dikkat etmemiz gereken bir nokta var. Bir Stack'in
+içerisindeki elemanların sıralamasını tersine çevirmek,
+Stack'in LIFO prensibini değiştirmez.
+
+Peki YASL'da bahsedilen Reversed Stacks kavramı da tam olarak
+bu şekilde mi çalışıyor?
+
+Proje dokümanında bu kavramın detaylarının YASL yorumlayıcısıyla
+birlikte verilen man (manual) kılavuzunda açıklandığı belirtiliyor.
+
+Bu nedenle YASL'a özgü çalışma mantığını ilerleyen bölümlerde
+ilgili kılavuzu inceleyerek ele alacağım.
