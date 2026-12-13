@@ -1,0 +1,8 @@
+#!/usr/bin/env yasl
+
+! !
+eval
+2 ^ 3 ^ eval
+2 ^ eval
+print
+"\n" print
