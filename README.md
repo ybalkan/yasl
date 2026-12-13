@@ -861,6 +861,10 @@ Burada dikkat etmemiz gereken önemli bir nokta bulunuyor.
 Kullanıcıdan aldığımız her yeni komut sonrasında önceki
 komutların oluşturduğu Stack durumunu korumamız gerekiyor.
 
+`./starters/yasl_interactive`, `read` ve `eval` döngüsünü içeren
+YASL dosyasını tek bir yorumlayıcı sürecinde çalıştırır. Yorumlayıcı
+bir komut hatasıyla durursa başlatıcı `Error` yazıp 1 durum koduyla çıkar.
+
 Bu çalışma mantığı bizi REPL kavramına götürüyor.
 
 #### REPL Nedir?
