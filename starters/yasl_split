@@ -1,0 +1,22 @@
+#!/usr/bin/env yasl
+
+{ "Error\n" print 1 exit } error
+
+3 != ? error
+!
+[#] 1 != ? error
+=:1 !
+
+][
+= 0 == ? ( 0 exit )
+#( =:2 ! )
+
+0
+2:# #(
+    2:= 2:!
+    = 1:= ==
+    ? ( ! ? ( "\n" print ) 0 )
+    : ( print ! 1 )
+)
+
+? ( "\n" print )
